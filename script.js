@@ -49,14 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
       navPdfTools: "3. PDF & Doc Studio (6)",
       tabAll: "All",
       tabSaved: "Saved",
-      cardPhotoStudioTitle: "Page 2: Photo & Print Studio (6 Tools)",
-      cardPhotoStudioSub: "12 Photo Sheet (4x6/A4), KB Resize, White/Blue/Red BG, Crop, Naam+Date",
-      cardPdfStudioTitle: "Page 3: PDF & Doc Studio (6 Tools)",
-      cardPdfStudioSub: "Aadhaar Front+Back A4, PDF Unlock, Compress, Merge, 200 DPI, Age Calc",
-      helplineTitle: "Emergency Helplines",
-      helplineSub: "112 • 108 • 1930 Cyber • 139 Rail",
+      helplineBtn: "Helplines (112/1930)",
       notifHeading: "Latest Updates & Sarkari Alerts",
-      officialNote: "Tap 'Docs 📋' on any card to see required documents",
       reqPortalBtn: "+ Request a Portal",
       visitBtn: "Visit Portal",
       docsBtn: "Docs 📋",
@@ -71,14 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
       navPdfTools: "3. PDF और डॉक स्टूडियो (6)",
       tabAll: "सभी",
       tabSaved: "सेव किए गए",
-      cardPhotoStudioTitle: "पेज 2: फोटो और प्रिंट स्टूडियो (6 टूल्स)",
-      cardPhotoStudioSub: "12 फोटो शीट (4x6/A4), KB रिसाइज़, White/Blue/Red BG, क्रॉप, नाम+तारीख",
-      cardPdfStudioTitle: "पेज 3: PDF और डॉक्यूमेंट स्टूडियो (6 टूल्स)",
-      cardPdfStudioSub: "आधार Front+Back A4, PDF अनलॉक, कम्प्रेस, मर्ज, आयु कैलकुलेटर",
-      helplineTitle: "आपातकालीन हेल्पलाइन",
-      helplineSub: "112 • 108 • 1930 साइबर • 139 रेल",
+      helplineBtn: "हेल्पलाइन (112/1930)",
       notifHeading: "ताज़ा अपडेट और सरकारी अलर्ट",
-      officialNote: "ज़रूरी दस्तावेज़ देखने के लिए 'Docs 📋' दबाएं",
       reqPortalBtn: "+ नया पोर्टल जोड़ें",
       visitBtn: "पोर्टल खोलें",
       docsBtn: "दस्तावेज़ 📋",
@@ -285,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
     uniqueCategories.forEach((cat) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "tab-btn dynamic-cat-tab";
+      btn.className = "cat-pill-btn dynamic-cat-tab";
       if (activeCategory === cat) btn.classList.add("active");
       btn.dataset.category = cat;
       btn.setAttribute("role", "tab");
@@ -398,10 +386,10 @@ document.addEventListener("DOMContentLoaded", () => {
   clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; renderServices(); searchInput.focus(); });
 
   categoryTabs.addEventListener("click", (event) => {
-    const clickedTab = event.target.closest("button.tab-btn");
+    const clickedTab = event.target.closest(".cat-pill-btn");
     if (!clickedTab) return;
     activeCategory = clickedTab.dataset.category || "All";
-    Array.from(categoryTabs.querySelectorAll("button.tab-btn")).forEach((btn) => {
+    Array.from(categoryTabs.querySelectorAll(".cat-pill-btn")).forEach((btn) => {
       const isSelected = btn === clickedTab;
       btn.classList.toggle("active", isSelected);
       btn.setAttribute("aria-selected", String(isSelected));
@@ -412,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
   resetFiltersBtn.addEventListener("click", () => {
     searchInput.value = "";
     activeCategory = "All";
-    Array.from(categoryTabs.querySelectorAll("button.tab-btn")).forEach((btn) => {
+    Array.from(categoryTabs.querySelectorAll(".cat-pill-btn")).forEach((btn) => {
       const isAll = btn.dataset.category === "All";
       btn.classList.toggle("active", isAll);
       btn.setAttribute("aria-selected", String(isAll));

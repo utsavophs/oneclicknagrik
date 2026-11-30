@@ -58,115 +58,118 @@
       <div class="brand-block">
         <div class="brand-title-row">
           <span class="brand-emblem">📄</span>
-          <h1 class="brand-name">PDF &amp; Document Studio</h1>
-          <span class="verified-pill">Page 3 • 6 Tools</span>
+          <h1 class="brand-name" data-i18n="studioTitle">PDF &amp; Document Studio</h1>
+          <span class="verified-pill" data-i18n="studioBadge">Page 3 • 6 Tools</span>
         </div>
-        <p class="brand-tagline">Aadhaar Front+Back A4, PDF Unlock, JPG to PDF + Merge, PDF Compress, Age Calc &amp; Link Checker</p>
+        <p class="brand-tagline" data-i18n="studioTagline">Aadhaar Front+Back A4, PDF Unlock, JPG to PDF + Merge, PDF Compress, Age Calc &amp; Link Checker</p>
       </div>
       <div class="admin-top-actions" style="display:flex;gap:0.5rem;">
+        <button type="button" id="langToggleBtn" class="theme-toggle-btn" title="Switch Language (हिंदी / English)">
+          🌐 <span id="langLabel">हिंदी</span>
+        </button>
         <button type="button" id="themeToggleBtn" class="theme-toggle-btn"><span id="themeIcon">🌙</span></button>
       </div>
     </div>
 
     <!-- 3-PAGE SWITCHER BAR -->
     <nav class="category-nav" aria-label="Switch Studio Page">
-      <div class="container category-tabs">
-        <a href="index.html" class="tab-btn" style="text-decoration:none;">🏛️ 1. Portals Home</a>
-        <a href="photo-tools.html" class="tab-btn" style="text-decoration:none;">📸 2. Photo Studio (6)</a>
-        <a href="pdf-tools.html" class="tab-btn active" style="text-decoration:none;">📄 3. PDF &amp; Doc Studio (6)</a>
+      <div class="container page-nav-tabs">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;">🏛️ <span data-i18n="nav1">1. Portals</span></a>
+        <a href="photo-tools.html" class="tab-btn" style="text-decoration:none;">📸 <span data-i18n="nav2">2. Photo Studio (6)</span></a>
+        <a href="pdf-tools.html" class="tab-btn active" style="text-decoration:none;">📄 <span data-i18n="nav3">3. PDF &amp; Doc Studio (6)</span></a>
       </div>
     </nav>
   </header>
 
   <main class="container main-content">
     <nav class="csc-jump-nav" aria-label="Jump to PDF Tool">
-      <a href="#tool-aadhaar-fb" class="jump-pill">1. Aadhaar Front+Back A4</a>
-      <a href="#tool-unlock" class="jump-pill">2. Aadhaar PDF Unlock</a>
-      <a href="#tool-jpg2pdf" class="jump-pill">3. JPG to PDF + Merge</a>
-      <a href="#tool-pdf-compress" class="jump-pill">4. PDF Compress (MB→KB)</a>
-      <a href="#tool-age" class="jump-pill">5. Exam Age Calculator</a>
-      <a href="#tool-linkcheck" class="jump-pill">6. Fake vs Real Link Checker</a>
+      <a href="#tool-aadhaar-fb" class="jump-pill" data-i18n="j1">1. Aadhaar Front+Back A4</a>
+      <a href="#tool-unlock" class="jump-pill" data-i18n="j2">2. Aadhaar PDF Unlock</a>
+      <a href="#tool-jpg2pdf" class="jump-pill" data-i18n="j3">3. JPG to PDF + Merge</a>
+      <a href="#tool-pdf-compress" class="jump-pill" data-i18n="j4">4. PDF Compress (MB→KB)</a>
+      <a href="#tool-age" class="jump-pill" data-i18n="j5">5. Exam Age Calculator</a>
+      <a href="#tool-linkcheck" class="jump-pill" data-i18n="j6">6. Fake vs Real Link Checker</a>
     </nav>
 
     <div class="tools-grid">
-      <!-- TOOL 1: AADHAAR FRONT + BACK EK PAGE PE PRINT (A4 SETTING) -->
+      <!-- TOOL 1 -->
       <section id="tool-aadhaar-fb" class="tool-box">
         <div><span class="tool-num-badge">DOC TOOL #1</span></div>
-        <h2>🪪 Aadhaar / Voter ID Front + Back Ek Page Pe (A4)</h2>
-        <p class="tool-sub">Card ke Front aur Back dono photos ko ek hi A4 page par exact smart-card size (85.6×54mm) aur cutting border mein set karein.</p>
+        <h2 data-i18n="d1h">🪪 Aadhaar / Voter ID Front + Back on 1 Page (A4)</h2>
+        <p class="tool-sub" data-i18n="d1s">Card ke Front aur Back dono photos ko ek hi A4 page par exact smart-card size (85.6×54mm) aur cutting border mein set karein.</p>
 
         <div class="tool-row-2">
           <label class="form-label">
-            1. Front Side Photo *
+            <span data-i18n="lblFront">1. Front Side Photo *</span>
             <input type="file" id="t7Front" accept="image/*" class="form-input" />
           </label>
           <label class="form-label">
-            2. Back Side Photo *
+            <span data-i18n="lblBack">2. Back Side Photo *</span>
             <input type="file" id="t7Back" accept="image/*" class="form-input" />
           </label>
         </div>
 
-        <button type="button" id="t7Btn" class="visit-btn">Combine Front + Back on A4</button>
+        <button type="button" id="t7Btn" class="visit-btn" data-i18n="d1b">Combine Front + Back on A4</button>
         <div id="t7Out" class="preview-box" hidden>
           <img id="t7Img" alt="A4 Front Back Preview" />
-          <a id="t7Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Card-Front-Back-A4.jpg">⬇️ Download A4 Print Sheet</a>
+          <a id="t7Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Card-Front-Back-A4.jpg" data-i18n="dlA4">⬇️ Download A4 Print Sheet</a>
         </div>
       </section>
 
-      <!-- TOOL 2: AADHAAR / BANK PDF PASSWORD REMOVER / UNLOCK -->
+      <!-- TOOL 2 -->
       <section id="tool-unlock" class="tool-box">
         <div><span class="tool-num-badge">DOC TOOL #2</span></div>
-        <h2>🔓 Aadhaar / Bank PDF Password Remover (Unlock)</h2>
-        <p class="tool-sub">e-Aadhaar ya bank statement PDF ka password hata kar bina password wali permanent PDF save karein (Hint: Aadhaar password = Name ke pehle 4 CAPITAL letters + Birth Year, e.g. <code>UTSA2007</code>).</p>
+        <h2 data-i18n="d2h">🔓 Aadhaar / Bank PDF Password Remover (Unlock)</h2>
+        <p class="tool-sub" data-i18n="d2s">e-Aadhaar ya bank statement PDF ka password hata kar bina password wali permanent PDF save karein (Hint: First 4 CAPITAL letters of Name + Birth Year).</p>
 
         <label class="form-label" style="margin-bottom:0.6rem;">
-          Password-Protected PDF Chunein *
+          <span data-i18n="lblLockedPdf">Select Password-Protected PDF *</span>
           <input type="file" id="t9File" accept="application/pdf" class="form-input" />
         </label>
 
         <label class="form-label" style="margin-bottom:0.75rem;">
-          PDF Password Enter Karein *
+          <span data-i18n="lblPdfPass">Enter PDF Password *</span>
           <input type="text" id="t9Pass" class="form-input" placeholder="e.g., UTSA2007" />
         </label>
 
-        <button type="button" id="t9Btn" class="visit-btn">Unlock &amp; Remove Password</button>
+        <button type="button" id="t9Btn" class="visit-btn" data-i18n="d2b">Unlock &amp; Remove Password</button>
         <div id="t9Out" class="preview-box" hidden>
           <p id="t9Info" class="info-pill"></p>
-          <a id="t9Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Unlocked-Document.pdf">⬇️ Download Unlocked PDF</a>
+          <a id="t9Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Unlocked-Document.pdf" data-i18n="dlUnlocked">⬇️ Download Unlocked PDF</a>
         </div>
       </section>
 
-      <!-- TOOL 3: JPG TO PDF + PDF MERGE -->
+      <!-- TOOL 3 -->
       <section id="tool-jpg2pdf" class="tool-box">
         <div><span class="tool-num-badge">DOC TOOL #3</span></div>
-        <h2>📑 JPG to PDF + PDF Merge (Multiple Files Ek PDF Me)</h2>
-        <p class="tool-sub">Ek saath kai JPG/PNG photos ya multiple PDF files select karke ek single A4 PDF mein merge karein.</p>
+        <h2 data-i18n="d3h">📑 JPG to PDF + PDF Merge (Multiple Files in 1 PDF)</h2>
+        <p class="tool-sub" data-i18n="d3s">Ek saath kai JPG/PNG photos ya multiple PDF files select karke ek single A4 PDF mein merge karein.</p>
 
         <label class="form-label" style="margin-bottom:0.75rem;">
-          Multiple Images (JPG/PNG) ya PDF Files Chunein *
+          <span data-i18n="lblMultiFiles">Select Multiple Images (JPG/PNG) or PDFs *</span>
           <input type="file" id="t3Files" accept="image/jpeg,image/png,application/pdf" multiple class="form-input" />
         </label>
 
-        <button type="button" id="t3Btn" class="visit-btn">Convert &amp; Merge into 1 PDF</button>
+        <button type="button" id="t3Btn" class="visit-btn" data-i18n="d3b">Convert &amp; Merge into 1 PDF</button>
         <div id="t3Out" class="preview-box" hidden>
           <p id="t3Info" class="info-pill"></p>
-          <a id="t3Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Merged-Document.pdf">⬇️ Download Merged PDF</a>
+          <a id="t3Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Merged-Document.pdf" data-i18n="dlMerged">⬇️ Download Merged PDF</a>
         </div>
       </section>
 
-      <!-- TOOL 4: PDF COMPRESS (MB KO KB ME KARNA) -->
+      <!-- TOOL 4 -->
       <section id="tool-pdf-compress" class="tool-box">
         <div><span class="tool-num-badge">DOC TOOL #4</span></div>
-        <h2>🗜️ PDF Compress (MB Ko KB Me Karna)</h2>
-        <p class="tool-sub">Badi scanned PDF file ko kam quality loss ke saath KB mein compress karein (portal upload limit ke liye).</p>
+        <h2 data-i18n="d4h">🗜️ PDF Compress (Convert MB to KB)</h2>
+        <p class="tool-sub" data-i18n="d4s">Badi scanned PDF file ko kam quality loss ke saath KB mein compress karein (portal upload limit ke liye).</p>
 
         <label class="form-label" style="margin-bottom:0.65rem;">
-          PDF File Chunein *
+          <span data-i18n="lblSelectPdf">Select PDF File *</span>
           <input type="file" id="t4File" accept="application/pdf" class="form-input" />
         </label>
 
         <label class="form-label" style="margin-bottom:0.75rem;">
-          Compression Level
+          <span data-i18n="lblCompLevel">Compression Level</span>
           <select id="t4Quality" class="form-input">
             <option value="0.45" selected>Strong Compression (Smallest KB — Best for 100KB–300KB)</option>
             <option value="0.65">Medium Compression (Balanced Clarity)</option>
@@ -174,50 +177,50 @@
           </select>
         </label>
 
-        <button type="button" id="t4Btn" class="visit-btn">Compress PDF Now</button>
+        <button type="button" id="t4Btn" class="visit-btn" data-i18n="d4b">Compress PDF Now</button>
         <div id="t4Out" class="preview-box" hidden>
           <p id="t4Info" class="info-pill"></p>
-          <a id="t4Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Compressed.pdf">⬇️ Download Compressed PDF</a>
+          <a id="t4Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Compressed.pdf" data-i18n="dlComp">⬇️ Download Compressed PDF</a>
         </div>
       </section>
 
-      <!-- TOOL 5: SARKARI EXAM AGE CALCULATOR -->
+      <!-- TOOL 5 -->
       <section id="tool-age" class="tool-box">
         <div><span class="tool-num-badge">DOC TOOL #5</span></div>
-        <h2>📅 Sarkari Exam Age Calculator</h2>
-        <p class="tool-sub">SSC, MPPSC, Railway, ya Board form bharne ke liye kisi bhi cut-off date par apni exact umar nikalein.</p>
+        <h2 data-i18n="d5h">📅 Sarkari Exam Age Calculator</h2>
+        <p class="tool-sub" data-i18n="d5s">SSC, MPPSC, Railway, ya Board form bharne ke liye kisi bhi cut-off date par apni exact umar nikalein.</p>
 
         <div class="modal-form">
           <label class="form-label">
-            Date of Birth (Janm Tithi) *
+            <span data-i18n="lblDob">Date of Birth *</span>
             <input type="date" id="dobInput" class="form-input" required />
           </label>
           <label class="form-label">
-            Age As On Date (Cut-off Date)
+            <span data-i18n="lblAsOf">Age As On Date (Cut-off Date)</span>
             <input type="date" id="asOfDateInput" class="form-input" required />
           </label>
-          <button type="button" id="calcAgeBtn" class="visit-btn">Calculate Exact Age</button>
+          <button type="button" id="calcAgeBtn" class="visit-btn" data-i18n="d5b">Calculate Exact Age</button>
         </div>
 
         <div id="ageResultBox" class="age-result-card" hidden>
-          <div style="font-size:0.76rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Exact Age</div>
+          <div style="font-size:0.76rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);" data-i18n="exactAge">Exact Age</div>
           <div id="ageMainText" class="age-big"></div>
           <p id="ageExtraText" style="font-size:0.83rem;color:var(--text-muted);margin-top:0.3rem;"></p>
         </div>
       </section>
 
-      <!-- TOOL 6: FAKE VS REAL SARKARI LINK SAFETY CHECKER -->
+      <!-- TOOL 6 -->
       <section id="tool-linkcheck" class="tool-box">
         <div><span class="tool-num-badge">DOC TOOL #6</span></div>
-        <h2>🔍 Fake vs Real Sarkari Link Safety Checker</h2>
-        <p class="tool-sub">WhatsApp ya SMS par aaye kisi bhi link ko paste karke check karein ki woh asli <code>.gov.in</code> / <code>.nic.in</code> website hai ya fake link.</p>
+        <h2 data-i18n="d6h">🔍 Fake vs Real Sarkari Link Safety Checker</h2>
+        <p class="tool-sub" data-i18n="d6s">WhatsApp ya SMS par aaye kisi bhi link ko paste karke check karein ki woh asli .gov.in / .nic.in website hai ya fake link.</p>
 
         <label class="form-label" style="margin-bottom:0.75rem;">
-          Website Link Paste Karein *
+          <span data-i18n="lblPasteUrl">Paste Website Link *</span>
           <input type="text" id="checkUrlInput" class="form-input" placeholder="e.g., https://myaadhaar.uidai.gov.in" />
         </label>
 
-        <button type="button" id="checkUrlBtn" class="visit-btn">Verify Link Safety</button>
+        <button type="button" id="checkUrlBtn" class="visit-btn" data-i18n="d6b">Verify Link Safety</button>
         <div id="linkCheckResult" hidden></div>
       </section>
     </div>
@@ -226,12 +229,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p><strong>OneClickNagrik</strong> &mdash; Page 3: PDF &amp; Document Studio (6 Offline Tools)</p>
+        <p><strong>OneClickNagrik</strong> &mdash; <span data-i18n="footerStudio">Page 3: PDF &amp; Document Studio (6 Offline Tools)</span></p>
         <p class="creator-credit">Crafted with 🇮🇳 for Digital India by <strong>Utsav Daheriya</strong></p>
       </div>
       <div class="footer-links">
-        <a href="photo-tools.html" class="footer-link-btn">&larr; 📸 Photo Studio (6 Tools)</a>
-        <a href="index.html" class="footer-link-btn">🏛️ Portals</a>
+        <a href="photo-tools.html" class="footer-link-btn">📸 <span data-i18n="prevPhoto">&larr; Photo Studio</span></a>
+        <a href="index.html" class="footer-link-btn">🏛️ <span data-i18n="nav1">1. Portals</span></a>
       </div>
     </div>
   </footer>
@@ -254,6 +257,126 @@
         applyTheme(isNowDark);
         localStorage.setItem("oneclicknagrik_theme", isNowDark ? "dark" : "light");
       });
+
+      // Full Hindi / English Sync across Page 1, 2, 3
+      const langToggleBtn = document.getElementById("langToggleBtn");
+      const langLabel = document.getElementById("langLabel");
+      let currentLang = localStorage.getItem("oneclicknagrik_lang") || "en";
+
+      const dict = {
+        en: {
+          studioTitle: "PDF & Document Studio",
+          studioBadge: "Page 3 • 6 Tools",
+          studioTagline: "Aadhaar Front+Back A4, PDF Unlock, JPG to PDF + Merge, PDF Compress, Age Calc & Link Checker",
+          nav1: "1. Portals",
+          nav2: "2. Photo Studio (6)",
+          nav3: "3. PDF & Doc Studio (6)",
+          j1: "1. Aadhaar Front+Back A4",
+          j2: "2. Aadhaar PDF Unlock",
+          j3: "3. JPG to PDF + Merge",
+          j4: "4. PDF Compress (MB→KB)",
+          j5: "5. Exam Age Calculator",
+          j6: "6. Fake vs Real Link Checker",
+          d1h: "🪪 Aadhaar / Voter ID Front + Back on 1 Page (A4)",
+          d1s: "Place Front & Back card photos side-by-side in smart-card size (85.6×54mm) on a single A4 page.",
+          lblFront: "1. Front Side Photo *",
+          lblBack: "2. Back Side Photo *",
+          d1b: "Combine Front + Back on A4",
+          dlA4: "⬇️ Download A4 Print Sheet",
+          d2h: "🔓 Aadhaar / Bank PDF Password Remover (Unlock)",
+          d2s: "Remove password permanently from e-Aadhaar or bank statement PDF (Hint: First 4 CAPITAL letters of Name + Birth Year).",
+          lblLockedPdf: "Select Password-Protected PDF *",
+          lblPdfPass: "Enter PDF Password *",
+          d2b: "Unlock & Remove Password",
+          dlUnlocked: "⬇️ Download Unlocked PDF",
+          d3h: "📑 JPG to PDF + PDF Merge (Multiple Files in 1 PDF)",
+          d3s: "Select multiple JPG/PNG images or PDF files together and merge into a single A4 PDF.",
+          lblMultiFiles: "Select Multiple Images (JPG/PNG) or PDFs *",
+          d3b: "Convert & Merge into 1 PDF",
+          dlMerged: "⬇️ Download Merged PDF",
+          d4h: "🗜️ PDF Compress (Convert MB to KB)",
+          d4s: "Compress large scanned PDFs into smaller KB size for government portal uploads.",
+          lblSelectPdf: "Select PDF File *",
+          lblCompLevel: "Compression Level",
+          d4b: "Compress PDF Now",
+          dlComp: "⬇️ Download Compressed PDF",
+          d5h: "📅 Sarkari Exam Age Calculator",
+          d5s: "Calculate your exact age in Years, Months & Days on any exam cut-off date.",
+          lblDob: "Date of Birth *",
+          lblAsOf: "Age As On Date (Cut-off Date)",
+          d5b: "Calculate Exact Age",
+          exactAge: "Exact Age",
+          d6h: "🔍 Fake vs Real Sarkari Link Safety Checker",
+          d6s: "Paste any link received on WhatsApp/SMS to verify if it is an official .gov.in / .nic.in domain.",
+          lblPasteUrl: "Paste Website Link *",
+          d6b: "Verify Link Safety",
+          footerStudio: "Page 3: PDF & Document Studio (6 Offline Tools)",
+          prevPhoto: "← Photo Studio"
+        },
+        hi: {
+          studioTitle: "PDF और डॉक्यूमेंट स्टूडियो",
+          studioBadge: "पेज 3 • 6 टूल्स",
+          studioTagline: "आधार Front+Back A4, PDF अनलॉक, JPG से PDF + मर्ज, PDF कम्प्रेस और आयु कैलकुलेटर",
+          nav1: "1. सरकारी पोर्टल",
+          nav2: "2. फोटो स्टूडियो (6)",
+          nav3: "3. PDF और डॉक स्टूडियो (6)",
+          j1: "1. आधार Front+Back A4",
+          j2: "2. आधार PDF अनलॉक",
+          j3: "3. JPG से PDF + मर्ज",
+          j4: "4. PDF कम्प्रेस (MB→KB)",
+          j5: "5. परीक्षा आयु कैलकुलेटर",
+          j6: "6. फेक vs असली लिंक चेकर",
+          d1h: "🪪 आधार / वोटर ID Front + Back एक पेज पर (A4)",
+          d1s: "कार्ड की Front और Back दोनों फोटो को एक ही A4 पेज पर स्मार्ट-कार्ड साइज में प्रिंट के लिए सेट करें।",
+          lblFront: "1. आगे की फोटो (Front) *",
+          lblBack: "2. पीछे की फोटो (Back) *",
+          d1b: "Front + Back को A4 पर जोड़ें",
+          dlA4: "⬇️ A4 प्रिंट शीट डाउनलोड करें",
+          d2h: "🔓 आधार / बैंक PDF पासवर्ड हटाएं (Unlock)",
+          d2s: "ई-आधार या बैंक स्टेटमेंट PDF का पासवर्ड हमेशा के लिए हटाएं (संकेत: नाम के पहले 4 बड़े अक्षर + जन्म वर्ष)।",
+          lblLockedPdf: "पासवर्ड वाली PDF चुनें *",
+          lblPdfPass: "PDF का पासवर्ड डालें *",
+          d2b: "पासवर्ड हटाएं (Unlock)",
+          dlUnlocked: "⬇️ बिना पासवर्ड PDF डाउनलोड करें",
+          d3h: "📑 JPG से PDF + PDF मर्ज (कई फाइलें 1 PDF में)",
+          d3s: "एक साथ कई JPG/PNG फोटो या PDF फाइलों को जोड़कर एक सिंगल A4 PDF बनाएं।",
+          lblMultiFiles: "कई फोटो (JPG/PNG) या PDF फाइलें चुनें *",
+          d3b: "1 PDF में बदलें और जोड़ें",
+          dlMerged: "⬇️ मर्ज की गई PDF डाउनलोड करें",
+          d4h: "🗜️ PDF कम्प्रेस (MB को KB में बदलें)",
+          d4s: "सरकारी पोर्टल पर अपलोड करने के लिए बड़ी PDF फाइल का साइज KB में कम करें।",
+          lblSelectPdf: "PDF फाइल चुनें *",
+          lblCompLevel: "कम्प्रेशन लेवल",
+          d4b: "PDF कम्प्रेस करें",
+          dlComp: "⬇️ कम्प्रेस्ड PDF डाउनलोड करें",
+          d5h: "📅 सरकारी परीक्षा आयु कैलकुलेटर",
+          d5s: "SSC, MPPSC, रेलवे या बोर्ड फॉर्म के लिए किसी भी कट-ऑफ तारीख पर अपनी सटीक उम्र निकालें।",
+          lblDob: "जन्म तिथि (Date of Birth) *",
+          lblAsOf: "कट-ऑफ तारीख (Age As On)",
+          d5b: "सटीक आयु निकालें",
+          exactAge: "सटीक आयु",
+          d6h: "🔍 फेक vs असली सरकारी लिंक चेकर",
+          d6s: "WhatsApp या SMS पर आए किसी भी लिंक को पेस्ट करके जांचें कि वह असली .gov.in / .nic.in साइट है या नहीं।",
+          lblPasteUrl: "वेबसाइट लिंक पेस्ट करें *",
+          d6b: "लिंक की सुरक्षा जांचें",
+          footerStudio: "पेज 3: PDF और डॉक्यूमेंट स्टूडियो (6 ऑफलाइन टूल्स)",
+          prevPhoto: "← फोटो स्टूडियो"
+        }
+      };
+
+      function applyLang(lang) {
+        currentLang = lang;
+        localStorage.setItem("oneclicknagrik_lang", lang);
+        if (langLabel) langLabel.textContent = lang === "en" ? "हिंदी" : "EN";
+        const d = dict[lang] || dict.en;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (d[k]) el.textContent = d[k];
+        });
+      }
+
+      applyLang(currentLang);
+      langToggleBtn?.addEventListener("click", () => applyLang(currentLang === "en" ? "hi" : "en"));
 
       function loadImageFromFile(file) {
         return new Promise((resolve, reject) => {
@@ -333,7 +456,7 @@
         } catch (err) {
           alert("Galat password ya PDF error: " + err.message);
         } finally {
-          btn.disabled = false; btn.textContent = "Unlock & Remove Password";
+          btn.disabled = false; btn.textContent = dict[currentLang].d2b;
         }
       });
 
@@ -377,7 +500,7 @@
         } catch (err) {
           alert("Error: " + err.message);
         } finally {
-          btn.disabled = false; btn.textContent = "Convert & Merge into 1 PDF";
+          btn.disabled = false; btn.textContent = dict[currentLang].d3b;
         }
       });
 
@@ -415,7 +538,7 @@
         } catch (err) {
           alert("Compress Error: " + err.message);
         } finally {
-          btn.disabled = false; btn.textContent = "Compress PDF Now";
+          btn.disabled = false; btn.textContent = dict[currentLang].d4b;
         }
       });
 

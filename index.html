@@ -34,7 +34,9 @@
     </div>
   </div>
 
-  <!-- STICKY HEADER -->
+  <!-- =========================================================================
+       STICKY HEADER (Clean: Brand, Search, Hindi/EN, Dark Mode + 3-Page Tabs)
+       ========================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-block">
@@ -79,53 +81,22 @@
       </div>
     </div>
 
-    <!-- TOP PAGE NAVIGATION + CATEGORY FILTER TABS -->
-    <nav class="category-nav" aria-label="Pages and categories">
-      <div class="container category-tabs" id="categoryTabs" role="tablist">
+    <!-- CLEAN 3-PAGE NAVIGATION BAR ONLY (No collapsing category clutter here) -->
+    <nav class="category-nav" aria-label="Main Pages">
+      <div class="container page-nav-tabs">
         <a href="index.html" class="tab-btn active" style="text-decoration:none;">🏛️ <span data-i18n="navPortals">1. Portals</span></a>
-        <a href="photo-tools.html" class="tab-btn studio-tab" style="text-decoration:none;">📸 <span data-i18n="navPhotoTools">2. Photo Studio (6)</span></a>
-        <a href="pdf-tools.html" class="tab-btn studio-tab" style="text-decoration:none;">📄 <span data-i18n="navPdfTools">3. PDF &amp; Doc Studio (6)</span></a>
-        <span class="nav-divider">|</span>
-        <button type="button" class="tab-btn active" data-category="All" role="tab" aria-selected="true" data-i18n="tabAll">All</button>
-        <button type="button" class="tab-btn" data-category="Saved" role="tab" aria-selected="false">⭐ <span data-i18n="tabSaved">Saved</span> (<span id="savedCount">0</span>)</button>
+        <a href="photo-tools.html" class="tab-btn" style="text-decoration:none;">📸 <span data-i18n="navPhotoTools">2. Photo Studio (6)</span></a>
+        <a href="pdf-tools.html" class="tab-btn" style="text-decoration:none;">📄 <span data-i18n="navPdfTools">3. PDF &amp; Doc Studio (6)</span></a>
       </div>
     </nav>
   </header>
 
-  <!-- MAIN CONTENT -->
+  <!-- =========================================================================
+       MAIN CONTENT
+       ========================================================================= -->
   <main class="container main-content">
 
-    <!-- 2-PAGE CSC STUDIO & HELPLINE QUICK CARDS -->
-    <section class="citizen-tools-strip" aria-label="CSC Photo Studio, PDF Studio and Helplines">
-      <a href="photo-tools.html" class="utility-chip highlight-chip">
-        <span class="chip-icon">📸</span>
-        <div>
-          <strong data-i18n="cardPhotoStudioTitle">Page 2: Photo &amp; Print Studio (6 Tools)</strong>
-          <small data-i18n="cardPhotoStudioSub">12 Photo Sheet (4x6/A4), KB Resize, White/Blue/Red BG, Crop, Naam+Date</small>
-        </div>
-        <span class="chip-arrow">&rarr;</span>
-      </a>
-
-      <a href="pdf-tools.html" class="utility-chip highlight-chip-blue">
-        <span class="chip-icon">📄</span>
-        <div>
-          <strong data-i18n="cardPdfStudioTitle">Page 3: PDF &amp; Doc Studio (6 Tools)</strong>
-          <small data-i18n="cardPdfStudioSub">Aadhaar Front+Back A4, PDF Unlock, Compress, Merge, 200 DPI, Age Calc</small>
-        </div>
-        <span class="chip-arrow">&rarr;</span>
-      </a>
-
-      <button type="button" id="openHelplineModalBtn" class="utility-chip helpline-chip">
-        <span class="chip-icon">🚨</span>
-        <div>
-          <strong data-i18n="helplineTitle">Emergency Helplines</strong>
-          <small data-i18n="helplineSub">112 • 108 • 1930 Cyber • 139 Rail</small>
-        </div>
-        <span class="chip-arrow">&rarr;</span>
-      </button>
-    </section>
-
-    <!-- LATEST UPDATES / NOTIFICATION PANEL -->
+    <!-- 1. LATEST UPDATES & SARKARI ALERTS (Kept right at top as requested) -->
     <section id="notificationSection" class="notification-panel" aria-label="Latest Updates and Alerts">
       <div class="notif-header">
         <div class="notif-title-group">
@@ -139,17 +110,26 @@
       </ul>
     </section>
 
+    <!-- 2. CATEGORY FILTER BAR (Placed directly above the 28 Portals section!) -->
+    <section class="portal-filter-section" aria-label="Filter Portals by Category">
+      <div class="category-filter-pills" id="categoryTabs" role="tablist">
+        <button type="button" class="cat-pill-btn active" data-category="All" role="tab" aria-selected="true" data-i18n="tabAll">All</button>
+        <button type="button" class="cat-pill-btn" data-category="Saved" role="tab" aria-selected="false">⭐ <span data-i18n="tabSaved">Saved</span> (<span id="savedCount">0</span>)</button>
+      </div>
+    </section>
+
+    <!-- Results Bar & Action Buttons -->
     <div class="results-bar">
       <p id="resultsCount" class="results-count" aria-live="polite">Loading official portals...</p>
       <div class="results-actions">
-        <span class="official-note" data-i18n="officialNote">Tap 'Docs 📋' on any card to see required documents</span>
+        <button type="button" id="openHelplineModalBtn" class="helpline-mini-btn">🚨 <span data-i18n="helplineBtn">Helplines (112/1930)</span></button>
         <button type="button" id="openRequestModalBtn" class="request-portal-btn" data-i18n="reqPortalBtn">
           + Request a Portal
         </button>
       </div>
     </div>
 
-    <!-- Dynamic Service Cards Grid -->
+    <!-- 3. 28 PORTALS GRID -->
     <section id="servicesGrid" class="services-grid" aria-label="Government service portals"></section>
 
     <!-- EMPTY STATE -->
