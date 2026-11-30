@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b2545" />
+  <title>Admin Panel — OneClickNagrik</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-emblem">🛡️</span>
+          <h1 class="brand-name">OneClickNagrik Admin</h1>
+          <span class="verified-pill">Control Panel</span>
+        </div>
+        <p class="brand-tagline">Manage Portals, Live Alerts, Site Settings &amp; User Requests</p>
+      </div>
+      <div class="admin-top-actions">
+        <a href="index.html" class="theme-toggle-btn" style="text-decoration:none;">🌐 View Live Site</a>
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button type="button" id="logoutBtn" class="logout-btn" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- =======================================================================
+         1. ADMIN LOGIN CARD (GitHub Token Authentication)
+         ======================================================================= -->
+    <section id="loginSection" class="admin-login-card">
+      <h2>🔐 Admin Login</h2>
+      <p class="admin-subtext">
+        Apne GitHub repository (<strong>utsavophs/oneclicknagrik</strong>) ko live manage karne ke liye apna <strong>GitHub Personal Access Token</strong> enter karein.
+      </p>
+
+      <form id="loginForm" class="admin-form">
+        <div class="form-row-2">
+          <label class="form-label">
+            GitHub Username
+            <input type="text" id="ghOwner" class="form-input" value="utsavophs" required />
+          </label>
+          <label class="form-label">
+            Repository Name
+            <input type="text" id="ghRepo" class="form-input" value="oneclicknagrik" required />
+          </label>
+        </div>
+
+        <label class="form-label">
+          GitHub Personal Access Token (Password) *
+          <input type="password" id="ghToken" class="form-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required />
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="rememberToken" checked />
+          Is phone/browser mein login yaad rakhein (Local Storage)
+        </label>
+
+        <button type="submit" id="loginSubmitBtn" class="visit-btn">Login &amp; Load Dashboard</button>
+        <p id="loginError" class="error-msg" hidden></p>
+      </form>
+
+      <details class="token-help">
+        <summary>Token kaise banayein? (Sirf 1 baar banana hota hai)</summary>
+        <ol>
+          <li>GitHub par <strong>Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Tokens (classic)</strong> kholein.</li>
+          <li><strong>Generate new token (classic)</strong> par tap karein.</li>
+          <li>Note mein <code>OneClickAdmin</code> likhein aur <strong><code>repo</code></strong> checkbox select karke Generate kar lein.</li>
+          <li>Us token ko copy karke upar paste karein.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- =======================================================================
+         2. ADMIN DASHBOARD (Shown after successful GitHub verification)
+         ======================================================================= -->
+    <section id="dashboardSection" hidden>
+      <!-- Status Toast Banner -->
+      <div id="statusToast" class="status-toast" hidden></div>
+
+      <!-- Quick Stats Overview -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Portals</span>
+          <strong id="statPortals" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Live Alerts</span>
+          <strong id="statNews" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Categories</span>
+          <strong id="statCategories" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">User Requests</span>
+          <strong id="statRequests" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <!-- Dashboard Navigation Tabs -->
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="tabNews">🔔 Notifications / Alerts</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabPortals">🏛️ Manage Portals</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabSettings">⚙️ Site Settings &amp; Banner</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabRequests">📩 User Requests</button>
+        <button type="button" class="admin-tab-btn" data-tab="tabBackup">💾 Backup / Export</button>
+      </div>
+
+      <!-- =====================================================================
+           TAB 1: MANAGE NOTIFICATIONS (news.json)
+           ===================================================================== -->
+      <div id="tabNews" class="admin-panel active">
+        <div class="panel-header">
+          <div>
+            <h3>🔔 Latest Updates &amp; Sarkari Alerts</h3>
+            <p class="panel-sub">Nayi khabar add karein, purani edit/delete karein, aur Publish dabayein.</p>
+          </div>
+          <button type="button" id="publishNewsBtn" class="publish-btn">🚀 Publish Alerts Live</button>
+        </div>
+
+        <form id="addNewsForm" class="admin-inline-form">
+          <input type="hidden" id="editNewsIndex" value="-1" />
+          <div class="form-grid-news">
+            <select id="newsTagInput" class="form-input">
+              <option value="NEW">NEW</option>
+              <option value="UPDATE">UPDATE</option>
+              <option value="ALERT">ALERT</option>
+              <option value="INFO">INFO</option>
+            </select>
+            <input type="text" id="newsDateInput" class="form-input" placeholder="Date (e.g., 30 Nov 2026)" required />
+            <input type="text" id="newsTitleInput" class="form-input" placeholder="Notification Title / Khabar likhein *" required />
+            <input type="text" id="newsLinkInput" class="form-input" placeholder="Official Link (ya # rakhein)" value="#" />
+          </div>
+          <div class="form-btn-row">
+            <button type="submit" id="saveNewsItemBtn" class="visit-btn" style="width:auto;">+ Add Alert</button>
+            <button type="button" id="cancelNewsEditBtn" class="secondary-btn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+
+        <div id="adminNewsList" class="admin-items-list"></div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 2: MANAGE PORTALS (services.json)
+           ===================================================================== -->
+      <div id="tabPortals" class="admin-panel" hidden>
+        <div class="panel-header">
+          <div>
+            <h3>🏛️ Manage Government Portals</h3>
+            <p class="panel-sub">Naya portal (jaise MP Online, Samagra) jodein ya kisi bhi card ko edit/delete karein.</p>
+          </div>
+          <button type="button" id="publishPortalsBtn" class="publish-btn">🚀 Publish Portals Live</button>
+        </div>
+
+        <form id="addPortalForm" class="admin-inline-form">
+          <input type="hidden" id="editPortalIndex" value="-1" />
+          <div class="form-grid-portals">
+            <input type="text" id="portalTitleInput" class="form-input" placeholder="Portal Name (e.g., MP Online) *" required />
+            <input type="text" id="portalCategoryInput" class="form-input" list="categorySuggestions" placeholder="Category (e.g., MP State Services) *" required />
+            <datalist id="categorySuggestions">
+              <option value="Identity"></option>
+              <option value="Digital Documents"></option>
+              <option value="Travel & ID"></option>
+              <option value="Transport"></option>
+              <option value="Tax & Finance"></option>
+              <option value="General Services"></option>
+              <option value="MP State Services"></option>
+            </datalist>
+            <input type="url" id="portalUrlInput" class="form-input" placeholder="Official URL (https://...) *" required />
+            <input type="text" id="portalDomainInput" class="form-input" placeholder="Short Domain (e.g., mponline.gov.in)" />
+          </div>
+          <input type="text" id="portalDescInput" class="form-input" style="margin-top:0.6rem;" placeholder="Short Description (1 line mein seva ki jankari likhein) *" required />
+          <div class="form-btn-row">
+            <button type="submit" id="savePortalItemBtn" class="visit-btn" style="width:auto;">+ Add Portal</button>
+            <button type="button" id="cancelPortalEditBtn" class="secondary-btn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="admin-search-bar">
+          <input type="search" id="adminPortalSearch" class="form-input" placeholder="Filter existing portals..." />
+        </div>
+
+        <div id="adminPortalsList" class="admin-items-list"></div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 3: SITE SETTINGS & TOP ANNOUNCEMENT BANNER (site-config.json)
+           ===================================================================== -->
+      <div id="tabSettings" class="admin-panel" hidden>
+        <div class="panel-header">
+          <div>
+            <h3>⚙️ Site Settings, Top Ticker &amp; Controls</h3>
+            <p class="panel-sub">Website tagline, top announcement strip, aur maintenance mode control karein.</p>
+          </div>
+          <button type="button" id="publishSettingsBtn" class="publish-btn">🚀 Save Settings Live</button>
+        </div>
+
+        <form id="siteSettingsForm" class="admin-form">
+          <label class="form-label">
+            Website Tagline
+            <input type="text" id="cfgTagline" class="form-input" required />
+          </label>
+
+          <div class="settings-box">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cfgAnnEnabled" />
+              <strong>Top Breaking / Notice Banner On Karein</strong> (Header ke bilkul upar dikhega)
+            </label>
+            <input type="text" id="cfgAnnText" class="form-input" placeholder="Announcement text (e.g., MP Board 12th Admit Card Link Active)" />
+            <input type="text" id="cfgAnnLink" class="form-input" placeholder="Banner Link URL (ya # rakhein)" />
+          </div>
+
+          <div class="settings-box">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cfgShowNotif" checked />
+              <strong>Notification Panel ("Latest Updates") Website par Dikhayein</strong>
+            </label>
+          </div>
+
+          <div class="settings-box danger-box">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cfgMaintenance" />
+              <strong>Maintenance Mode On Karein</strong> (Site temporarily band karke update notice dikhayega)
+            </label>
+            <input type="text" id="cfgMaintenanceMsg" class="form-input" placeholder="Maintenance message..." />
+          </div>
+        </form>
+      </div>
+
+      <!-- =====================================================================
+           TAB 4: USER PORTAL REQUESTS (From GitHub Issues)
+           ===================================================================== -->
+      <div id="tabRequests" class="admin-panel" hidden>
+        <div class="panel-header">
+          <div>
+            <h3>📩 User Portal Requests</h3>
+            <p class="panel-sub">Visitors ne jo naye portals request kiye hain, unhe 1-click mein directory mein add karein.</p>
+          </div>
+          <button type="button" id="refreshRequestsBtn" class="secondary-btn">🔄 Refresh</button>
+        </div>
+        <div id="adminRequestsList" class="admin-items-list">
+          <p class="notif-loading">Requests load ho rahe hain...</p>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 5: BACKUP & EXPORT
+           ===================================================================== -->
+      <div id="tabBackup" class="admin-panel" hidden>
+        <div class="panel-header">
+          <div>
+            <h3>💾 Data Backup &amp; Export</h3>
+            <p class="panel-sub">Apne saare portals aur notifications ka JSON backup phone mein download karein.</p>
+          </div>
+        </div>
+        <div class="backup-actions">
+          <button type="button" id="downloadBackupBtn" class="visit-btn" style="width:auto;">⬇️ Download Full JSON Backup</button>
+          <button type="button" id="reloadGithubDataBtn" class="secondary-btn">🔄 Reload Latest Data from GitHub</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

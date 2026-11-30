@@ -1,0 +1,11 @@
+{
+  "tagline": "Citizens ke liye ek click me saari government services",
+  "announcement": {
+    "enabled": false,
+    "text": "Welcome to OneClickNagrik! Sabhi verified sarkari portals ab ek click mein uplabdh hain.",
+    "link": "#"
+  },
+  "showNotifications": true,
+  "maintenanceMode": false,
+  "maintenanceMessage": "Portal par naye sarkari links update ho rahe hain. Kripya thodi der baad check karein."
+}

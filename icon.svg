@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b2545"/>
+  <rect x="0" y="0" width="512" height="36" fill="#f97316"/>
+  <circle cx="256" cy="230" r="108" fill="none" stroke="#f97316" stroke-width="22"/>
+  <text x="256" y="255" font-family="Arial, sans-serif" font-size="96" font-weight="bold" fill="#ffffff" text-anchor="middle">1C</text>
+  <text x="256" y="420" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="#fed7aa" text-anchor="middle">NAGRIK</text>
+</svg>

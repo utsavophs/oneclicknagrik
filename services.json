@@ -1,0 +1,226 @@
+[
+  {
+    "id": "uidai",
+    "category": "Identity",
+    "title": "UIDAI (Aadhaar)",
+    "domain": "uidai.gov.in",
+    "url": "https://uidai.gov.in/",
+    "desc": "Download e-Aadhaar, book update appointments, and manage biometric security."
+  },
+  {
+    "id": "myaadhaar",
+    "category": "Identity",
+    "title": "myAadhaar Portal",
+    "domain": "myaadhaar.uidai.gov.in",
+    "url": "https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en",
+    "desc": "Self-service portal to download e-Aadhaar, order PVC cards, and update address."
+  },
+  {
+    "id": "voters",
+    "category": "Identity",
+    "title": "Voters' Service Portal (ECI)",
+    "domain": "voters.eci.gov.in",
+    "url": "https://voters.eci.gov.in/",
+    "desc": "Register as a new voter, download e-EPIC card, and update electoral roll details."
+  },
+  {
+    "id": "nfsa",
+    "category": "Identity",
+    "title": "NFSA (Ration Card)",
+    "domain": "nfsa.gov.in",
+    "url": "https://nfsa.gov.in/sso/frmPublicLogin.aspx",
+    "desc": "Access One Nation One Ration Card, public login, and food security services."
+  },
+  {
+    "id": "digilocker",
+    "category": "Digital Documents",
+    "title": "DigiLocker",
+    "domain": "digilocker.gov.in",
+    "url": "https://www.digilocker.gov.in/",
+    "desc": "Access, share, and verify official digital documents and certificates paperlessly."
+  },
+  {
+    "id": "meripehchaan",
+    "category": "Digital Documents",
+    "title": "MeriPehchaan (NSSO)",
+    "domain": "meripehchaan.gov.in",
+    "url": "https://meripehchaan.gov.in/",
+    "desc": "National Single Sign-On platform for secure access across central and state portals."
+  },
+  {
+    "id": "abc",
+    "category": "Digital Documents",
+    "title": "Academic Bank of Credits",
+    "domain": "abc.gov.in",
+    "url": "https://www.abc.gov.in/",
+    "desc": "Manage APAAR ID and store verified digital academic credits and certificates."
+  },
+  {
+    "id": "eshram",
+    "category": "Digital Documents",
+    "title": "e-Shram Portal",
+    "domain": "eshram.gov.in",
+    "url": "https://eshram.gov.in/",
+    "desc": "Register for Universal Account Number (UAN) and download digital e-Shram card."
+  },
+  {
+    "id": "passport",
+    "category": "Travel & ID",
+    "title": "Passport Seva",
+    "domain": "passportindia.gov.in",
+    "url": "https://www.passportindia.gov.in/",
+    "desc": "Apply for new passports, renewals, police clearance, and track application status."
+  },
+  {
+    "id": "irctc",
+    "category": "Travel & ID",
+    "title": "IRCTC (Indian Railways)",
+    "domain": "irctc.co.in",
+    "url": "https://www.irctc.co.in/",
+    "desc": "Official Indian Railways portal for train ticket booking, PNR, and cancellations."
+  },
+  {
+    "id": "evisa",
+    "category": "Travel & ID",
+    "title": "Indian Visa Online (e-Visa)",
+    "domain": "indianvisaonline.gov.in",
+    "url": "https://indianvisaonline.gov.in/evisa/",
+    "desc": "Official Government of India portal for e-Visa applications and arrival cards."
+  },
+  {
+    "id": "efrro",
+    "category": "Travel & ID",
+    "title": "e-FRRO (Immigration)",
+    "domain": "indianfrro.gov.in",
+    "url": "https://indianfrro.gov.in/",
+    "desc": "Online visa extension, registration, and exit permit services for foreign nationals."
+  },
+  {
+    "id": "parivahan",
+    "category": "Transport",
+    "title": "Parivahan Seva",
+    "domain": "parivahan.gov.in",
+    "url": "https://parivahan.gov.in/",
+    "desc": "Centralized portal for driving licences, vehicle registration, and RTO services."
+  },
+  {
+    "id": "sarathi",
+    "category": "Transport",
+    "title": "Sarathi Parivahan (DL)",
+    "domain": "sarathi.parivahan.gov.in",
+    "url": "https://sarathi.parivahan.gov.in/sarathiservice/vsc/sarathiHomePublic.do",
+    "desc": "Apply for learner's licence, driving licence renewal, and duplicate DL online."
+  },
+  {
+    "id": "vahan",
+    "category": "Transport",
+    "title": "Vahan Citizen Services (RC)",
+    "domain": "vahan.parivahan.gov.in",
+    "url": "https://vahan.parivahan.gov.in/vahanservice/vahan/",
+    "desc": "Vehicle RC transfer, address change, NOC, and road tax payment services."
+  },
+  {
+    "id": "echallan",
+    "category": "Transport",
+    "title": "NextGen e-Challan",
+    "domain": "echallan.parivahan.nic.in",
+    "url": "https://echallan.parivahan.nic.in/challan/challan-services",
+    "desc": "Check pending traffic challan status and pay fines online securely."
+  },
+  {
+    "id": "nhai",
+    "category": "Transport",
+    "title": "NHAI (National Highways)",
+    "domain": "nhai.gov.in",
+    "url": "https://nhai.gov.in/",
+    "desc": "National Highways Authority of India portal for highway info and toll updates."
+  },
+  {
+    "id": "incometax",
+    "category": "Tax & Finance",
+    "title": "Income Tax e-Filing",
+    "domain": "incometax.gov.in",
+    "url": "https://www.incometax.gov.in/iec/foportal/",
+    "desc": "File Income Tax Returns (ITR), verify PAN-Aadhaar links, and track tax refunds."
+  },
+  {
+    "id": "gst",
+    "category": "Tax & Finance",
+    "title": "GST Portal",
+    "domain": "gst.gov.in",
+    "url": "https://www.gst.gov.in/help/enrollmentwithgst",
+    "desc": "Goods and Services Tax registration, return filing, and GSTIN services."
+  },
+  {
+    "id": "epfo",
+    "category": "Tax & Finance",
+    "title": "EPFO (Provident Fund)",
+    "domain": "epfo.gov.in",
+    "url": "https://www.epfo.gov.in/",
+    "desc": "Check PF passbook, UAN services, pension, and online claim status."
+  },
+  {
+    "id": "jansamarth",
+    "category": "Tax & Finance",
+    "title": "JanSamarth Portal",
+    "domain": "jansamarth.in",
+    "url": "https://www.jansamarth.in/home",
+    "desc": "Check eligibility and apply online for 16 credit-linked government loan schemes."
+  },
+  {
+    "id": "pmkisan",
+    "category": "Tax & Finance",
+    "title": "PM-KISAN Samman Nidhi",
+    "domain": "pmkisan.gov.in",
+    "url": "https://pmkisan.gov.in/",
+    "desc": "Farmer registration, e-KYC, and beneficiary instalment status check."
+  },
+  {
+    "id": "indiagov",
+    "category": "General Services",
+    "title": "National Portal of India",
+    "domain": "india.gov.in",
+    "url": "https://india.gov.in/",
+    "desc": "Single-window access to information and services offered by the Government of India."
+  },
+  {
+    "id": "umang",
+    "category": "General Services",
+    "title": "UMANG",
+    "domain": "web.umang.gov.in",
+    "url": "https://web.umang.gov.in/",
+    "desc": "Unified platform for accessing central, state, and local e-Governance services."
+  },
+  {
+    "id": "mygov",
+    "category": "General Services",
+    "title": "MyGov India",
+    "domain": "mygov.in",
+    "url": "https://www.mygov.in/",
+    "desc": "Citizen engagement platform for participating in governance, polls, and initiatives."
+  },
+  {
+    "id": "myscheme",
+    "category": "General Services",
+    "title": "myScheme Portal",
+    "domain": "myscheme.gov.in",
+    "url": "https://www.myscheme.gov.in/",
+    "desc": "Discover central and state government welfare schemes based on your eligibility."
+  },
+  {
+    "id": "pgportal",
+    "category": "General Services",
+    "title": "CPGRAMS (Public Grievance)",
+    "domain": "pgportal.gov.in",
+    "url": "https://pgportal.gov.in/",
+    "desc": "Lodge complaints against government departments and track resolution status 24x7."
+  },
+  {
+    "id": "rtionline",
+    "category": "General Services",
+    "title": "RTI Online",
+    "domain": "rtionline.gov.in",
+    "url": "https://rtionline.gov.in/",
+    "desc": "File Right to Information (RTI) requests and first appeals with Central Ministries."
+  }
+]

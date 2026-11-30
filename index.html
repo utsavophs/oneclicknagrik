@@ -3,17 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b2545" />
   <meta name="google-site-verification" content="pFOeyiURFYblw2m2RlQjwgoL1phqjKLuPayp71X1Cmw" />
   <meta
     name="description"
     content="OneClickNagrik — Citizens ke liye ek click me saari government services. Fast, verified directory of official Indian government portals."
   />
   <title>OneClickNagrik — Indian Government Services Directory</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Top Announcement Ticker (Controlled from Admin Panel) -->
+  <div id="announcementBar" class="announcement-bar" hidden>
+    <div class="container announcement-inner">
+      <span class="ann-pill">NOTICE</span>
+      <a id="announcementLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </div>
+
+  <!-- Maintenance Mode Screen (Controlled from Admin Panel) -->
+  <div id="maintenanceOverlay" class="maintenance-overlay" hidden>
+    <div class="maintenance-box">
+      <div class="maintenance-icon">🛠️</div>
+      <h1>OneClickNagrik — Scheduled Update</h1>
+      <p id="maintenanceText">Portal par naye sarkari links update ho rahe hain. Kripya thodi der baad check karein.</p>
+      <a href="admin.html" class="admin-subtle-link">Admin Login</a>
+    </div>
+  </div>
+
   <!-- =========================================================================
-       STICKY HEADER: Brand, Tagline & Live Search Bar
+       STICKY HEADER: Brand, Tagline, Dark Mode Toggle & Live Search Bar
        ========================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
@@ -23,62 +45,69 @@
           <h1 class="brand-name">OneClickNagrik</h1>
           <span class="verified-pill">Verified Directory</span>
         </div>
-        <p class="brand-tagline">Citizens ke liye ek click me saari government services</p>
+        <p id="siteTagline" class="brand-tagline">Citizens ke liye ek click me saari government services</p>
       </div>
 
-      <div class="search-wrapper" role="search">
-        <label for="searchInput" class="sr-only">Search government services</label>
-        <span class="search-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </span>
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search Aadhaar, Voter ID, Passport, EPFO, GST..."
-          autocomplete="off"
-          aria-label="Search government services by name, category, or description"
-        />
+      <div class="header-controls">
+        <div class="search-wrapper" role="search">
+          <label for="searchInput" class="sr-only">Search government services</label>
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search Aadhaar, Voter ID, Passport, EPFO, GST..."
+            autocomplete="off"
+            aria-label="Search government services by name, category, or description"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="clear-search-btn"
+            aria-label="Clear search"
+            hidden
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle Button -->
         <button
           type="button"
-          id="clearSearchBtn"
-          class="clear-search-btn"
-          aria-label="Clear search"
-          hidden
+          id="themeToggleBtn"
+          class="theme-toggle-btn"
+          aria-label="Toggle dark mode"
+          title="Switch Dark / Light Mode"
         >
-          &times;
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
         </button>
       </div>
     </div>
 
     <!-- =======================================================================
-         CATEGORY FILTER TABS
+         CATEGORY FILTER TABS (Generated dynamically + Saved Favorites tab)
          ======================================================================= -->
     <nav class="category-nav" aria-label="Service categories">
       <div class="container category-tabs" id="categoryTabs" role="tablist">
         <button type="button" class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
-        <button type="button" class="tab-btn" data-category="Identity" role="tab" aria-selected="false">Identity</button>
-        <button type="button" class="tab-btn" data-category="Digital Documents" role="tab" aria-selected="false">Digital Documents</button>
-        <button type="button" class="tab-btn" data-category="Travel & ID" role="tab" aria-selected="false">Travel &amp; ID</button>
-        <button type="button" class="tab-btn" data-category="Transport" role="tab" aria-selected="false">Transport</button>
-        <button type="button" class="tab-btn" data-category="Tax & Finance" role="tab" aria-selected="false">Tax &amp; Finance</button>
-        <button type="button" class="tab-btn" data-category="General Services" role="tab" aria-selected="false">General Services</button>
+        <button type="button" class="tab-btn" data-category="Saved" role="tab" aria-selected="false">⭐ Saved (<span id="savedCount">0</span>)</button>
       </div>
     </nav>
   </header>
 
   <!-- =========================================================================
-       MAIN CONTENT: Notification Panel, Results Bar & Service Cards Grid
+       MAIN CONTENT: Notification Panel, Results Bar & Dynamic Service Cards Grid
        ========================================================================= -->
   <main class="container main-content">
 
-    <!-- =======================================================================
-         LATEST UPDATES / NOTIFICATION PANEL (Loaded dynamically from news.json)
-         ======================================================================= -->
-    <section class="notification-panel" aria-label="Latest Updates and Alerts">
+    <!-- LATEST UPDATES / NOTIFICATION PANEL (Loaded dynamically from news.json) -->
+    <section id="notificationSection" class="notification-panel" aria-label="Latest Updates and Alerts">
       <div class="notif-header">
         <div class="notif-title-group">
           <span aria-hidden="true">🔔</span>
@@ -92,447 +121,73 @@
     </section>
 
     <div class="results-bar">
-      <p id="resultsCount" class="results-count" aria-live="polite">Showing 28 official portals</p>
-      <span class="official-note">All links open official portals in a new tab</span>
+      <p id="resultsCount" class="results-count" aria-live="polite">Loading official portals...</p>
+      <div class="results-actions">
+        <span class="official-note">All links open official portals in a new tab</span>
+        <button type="button" id="openRequestModalBtn" class="request-portal-btn">
+          + Request a Portal
+        </button>
+      </div>
     </div>
 
-    <!--
-      =========================================================================
-      HOW TO ADD A NEW GOVERNMENT SERVICE CARD:
-      1. Copy one <article class="service-card" ...>...</article> block below.
-      2. Paste it inside <section id="servicesGrid" class="services-grid">.
-      3. Update `data-category` to match one of the exact category tab names:
-         - "Identity"
-         - "Digital Documents"
-         - "Travel & ID"
-         - "Transport"
-         - "Tax & Finance"
-         - "General Services"
-      4. Update the card's <h2> title, <span class="category-badge">, <p class="card-desc">,
-         and the <a class="visit-btn" href="..."> official URL.
-      =========================================================================
-    -->
-    <section id="servicesGrid" class="services-grid" aria-label="Government service portals">
+    <!-- Dynamic Service Cards Grid (Loaded from services.json) -->
+    <section id="servicesGrid" class="services-grid" aria-label="Government service portals"></section>
 
-      <!-- ==================== IDENTITY (4) ==================== -->
-      <article class="service-card" data-category="Identity">
-        <div class="card-top">
-          <span class="category-badge">Identity</span>
-          <span class="domain-tag">uidai.gov.in</span>
-        </div>
-        <h2 class="card-title">UIDAI (Aadhaar)</h2>
-        <p class="card-desc">Download e-Aadhaar, book update appointments, and manage biometric security.</p>
-        <div class="card-footer">
-          <a href="https://uidai.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Identity">
-        <div class="card-top">
-          <span class="category-badge">Identity</span>
-          <span class="domain-tag">myaadhaar.uidai.gov.in</span>
-        </div>
-        <h2 class="card-title">myAadhaar Portal</h2>
-        <p class="card-desc">Self-service portal to download e-Aadhaar, order PVC cards, and update address.</p>
-        <div class="card-footer">
-          <a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Identity">
-        <div class="card-top">
-          <span class="category-badge">Identity</span>
-          <span class="domain-tag">voters.eci.gov.in</span>
-        </div>
-        <h2 class="card-title">Voters' Service Portal (ECI)</h2>
-        <p class="card-desc">Register as a new voter, download e-EPIC card, and update electoral roll details.</p>
-        <div class="card-footer">
-          <a href="https://voters.eci.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Identity">
-        <div class="card-top">
-          <span class="category-badge">Identity</span>
-          <span class="domain-tag">nfsa.gov.in</span>
-        </div>
-        <h2 class="card-title">NFSA (Ration Card)</h2>
-        <p class="card-desc">Access One Nation One Ration Card, public login, and food security services.</p>
-        <div class="card-footer">
-          <a href="https://nfsa.gov.in/sso/frmPublicLogin.aspx" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- ==================== DIGITAL DOCUMENTS (4) ==================== -->
-      <article class="service-card" data-category="Digital Documents">
-        <div class="card-top">
-          <span class="category-badge">Digital Documents</span>
-          <span class="domain-tag">digilocker.gov.in</span>
-        </div>
-        <h2 class="card-title">DigiLocker</h2>
-        <p class="card-desc">Access, share, and verify official digital documents and certificates paperlessly.</p>
-        <div class="card-footer">
-          <a href="https://www.digilocker.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Digital Documents">
-        <div class="card-top">
-          <span class="category-badge">Digital Documents</span>
-          <span class="domain-tag">meripehchaan.gov.in</span>
-        </div>
-        <h2 class="card-title">MeriPehchaan (NSSO)</h2>
-        <p class="card-desc">National Single Sign-On platform for secure access across central and state portals.</p>
-        <div class="card-footer">
-          <a href="https://meripehchaan.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Digital Documents">
-        <div class="card-top">
-          <span class="category-badge">Digital Documents</span>
-          <span class="domain-tag">abc.gov.in</span>
-        </div>
-        <h2 class="card-title">Academic Bank of Credits</h2>
-        <p class="card-desc">Manage APAAR ID and store verified digital academic credits and certificates.</p>
-        <div class="card-footer">
-          <a href="https://www.abc.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Digital Documents">
-        <div class="card-top">
-          <span class="category-badge">Digital Documents</span>
-          <span class="domain-tag">eshram.gov.in</span>
-        </div>
-        <h2 class="card-title">e-Shram Portal</h2>
-        <p class="card-desc">Register for Universal Account Number (UAN) and download digital e-Shram card.</p>
-        <div class="card-footer">
-          <a href="https://eshram.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- ==================== TRAVEL & ID (4) ==================== -->
-      <article class="service-card" data-category="Travel & ID">
-        <div class="card-top">
-          <span class="category-badge">Travel &amp; ID</span>
-          <span class="domain-tag">passportindia.gov.in</span>
-        </div>
-        <h2 class="card-title">Passport Seva</h2>
-        <p class="card-desc">Apply for new passports, renewals, police clearance, and track application status.</p>
-        <div class="card-footer">
-          <a href="https://www.passportindia.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Travel & ID">
-        <div class="card-top">
-          <span class="category-badge">Travel &amp; ID</span>
-          <span class="domain-tag">irctc.co.in</span>
-        </div>
-        <h2 class="card-title">IRCTC (Indian Railways)</h2>
-        <p class="card-desc">Official Indian Railways portal for train ticket booking, PNR, and cancellations.</p>
-        <div class="card-footer">
-          <a href="https://www.irctc.co.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Travel & ID">
-        <div class="card-top">
-          <span class="category-badge">Travel &amp; ID</span>
-          <span class="domain-tag">indianvisaonline.gov.in</span>
-        </div>
-        <h2 class="card-title">Indian Visa Online (e-Visa)</h2>
-        <p class="card-desc">Official Government of India portal for e-Visa applications and arrival cards.</p>
-        <div class="card-footer">
-          <a href="https://indianvisaonline.gov.in/evisa/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Travel & ID">
-        <div class="card-top">
-          <span class="category-badge">Travel &amp; ID</span>
-          <span class="domain-tag">indianfrro.gov.in</span>
-        </div>
-        <h2 class="card-title">e-FRRO (Immigration)</h2>
-        <p class="card-desc">Online visa extension, registration, and exit permit services for foreign nationals.</p>
-        <div class="card-footer">
-          <a href="https://indianfrro.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- ==================== TRANSPORT (5) ==================== -->
-      <article class="service-card" data-category="Transport">
-        <div class="card-top">
-          <span class="category-badge">Transport</span>
-          <span class="domain-tag">parivahan.gov.in</span>
-        </div>
-        <h2 class="card-title">Parivahan Seva</h2>
-        <p class="card-desc">Centralized portal for driving licences, vehicle registration, and RTO services.</p>
-        <div class="card-footer">
-          <a href="https://parivahan.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Transport">
-        <div class="card-top">
-          <span class="category-badge">Transport</span>
-          <span class="domain-tag">sarathi.parivahan.gov.in</span>
-        </div>
-        <h2 class="card-title">Sarathi Parivahan (DL)</h2>
-        <p class="card-desc">Apply for learner's licence, driving licence renewal, and duplicate DL online.</p>
-        <div class="card-footer">
-          <a href="https://sarathi.parivahan.gov.in/sarathiservice/vsc/sarathiHomePublic.do" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Transport">
-        <div class="card-top">
-          <span class="category-badge">Transport</span>
-          <span class="domain-tag">vahan.parivahan.gov.in</span>
-        </div>
-        <h2 class="card-title">Vahan Citizen Services (RC)</h2>
-        <p class="card-desc">Vehicle RC transfer, address change, NOC, and road tax payment services.</p>
-        <div class="card-footer">
-          <a href="https://vahan.parivahan.gov.in/vahanservice/vahan/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Transport">
-        <div class="card-top">
-          <span class="category-badge">Transport</span>
-          <span class="domain-tag">echallan.parivahan.nic.in</span>
-        </div>
-        <h2 class="card-title">NextGen e-Challan</h2>
-        <p class="card-desc">Check pending traffic challan status and pay fines online securely.</p>
-        <div class="card-footer">
-          <a href="https://echallan.parivahan.nic.in/challan/challan-services" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Transport">
-        <div class="card-top">
-          <span class="category-badge">Transport</span>
-          <span class="domain-tag">nhai.gov.in</span>
-        </div>
-        <h2 class="card-title">NHAI (National Highways)</h2>
-        <p class="card-desc">National Highways Authority of India portal for highway info and toll updates.</p>
-        <div class="card-footer">
-          <a href="https://nhai.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- ==================== TAX & FINANCE (5) ==================== -->
-      <article class="service-card" data-category="Tax & Finance">
-        <div class="card-top">
-          <span class="category-badge">Tax &amp; Finance</span>
-          <span class="domain-tag">incometax.gov.in</span>
-        </div>
-        <h2 class="card-title">Income Tax e-Filing</h2>
-        <p class="card-desc">File Income Tax Returns (ITR), verify PAN-Aadhaar links, and track tax refunds.</p>
-        <div class="card-footer">
-          <a href="https://www.incometax.gov.in/iec/foportal/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Tax & Finance">
-        <div class="card-top">
-          <span class="category-badge">Tax &amp; Finance</span>
-          <span class="domain-tag">gst.gov.in</span>
-        </div>
-        <h2 class="card-title">GST Portal</h2>
-        <p class="card-desc">Goods and Services Tax registration, return filing, and GSTIN services.</p>
-        <div class="card-footer">
-          <a href="https://www.gst.gov.in/help/enrollmentwithgst" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Tax & Finance">
-        <div class="card-top">
-          <span class="category-badge">Tax &amp; Finance</span>
-          <span class="domain-tag">epfo.gov.in</span>
-        </div>
-        <h2 class="card-title">EPFO (Provident Fund)</h2>
-        <p class="card-desc">Check PF passbook, UAN services, pension, and online claim status.</p>
-        <div class="card-footer">
-          <a href="https://www.epfo.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Tax & Finance">
-        <div class="card-top">
-          <span class="category-badge">Tax &amp; Finance</span>
-          <span class="domain-tag">jansamarth.in</span>
-        </div>
-        <h2 class="card-title">JanSamarth Portal</h2>
-        <p class="card-desc">Check eligibility and apply online for 16 credit-linked government loan schemes.</p>
-        <div class="card-footer">
-          <a href="https://www.jansamarth.in/home" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="Tax & Finance">
-        <div class="card-top">
-          <span class="category-badge">Tax &amp; Finance</span>
-          <span class="domain-tag">pmkisan.gov.in</span>
-        </div>
-        <h2 class="card-title">PM-KISAN Samman Nidhi</h2>
-        <p class="card-desc">Farmer registration, e-KYC, and beneficiary instalment status check.</p>
-        <div class="card-footer">
-          <a href="https://pmkisan.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- ==================== GENERAL SERVICES (6) ==================== -->
-      <article class="service-card" data-category="General Services">
-        <div class="card-top">
-          <span class="category-badge">General Services</span>
-          <span class="domain-tag">india.gov.in</span>
-        </div>
-        <h2 class="card-title">National Portal of India</h2>
-        <p class="card-desc">Single-window access to information and services offered by the Government of India.</p>
-        <div class="card-footer">
-          <a href="https://india.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="General Services">
-        <div class="card-top">
-          <span class="category-badge">General Services</span>
-          <span class="domain-tag">web.umang.gov.in</span>
-        </div>
-        <h2 class="card-title">UMANG</h2>
-        <p class="card-desc">Unified platform for accessing central, state, and local e-Governance services.</p>
-        <div class="card-footer">
-          <a href="https://web.umang.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="General Services">
-        <div class="card-top">
-          <span class="category-badge">General Services</span>
-          <span class="domain-tag">mygov.in</span>
-        </div>
-        <h2 class="card-title">MyGov India</h2>
-        <p class="card-desc">Citizen engagement platform for participating in governance, polls, and initiatives.</p>
-        <div class="card-footer">
-          <a href="https://www.mygov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="General Services">
-        <div class="card-top">
-          <span class="category-badge">General Services</span>
-          <span class="domain-tag">myscheme.gov.in</span>
-        </div>
-        <h2 class="card-title">myScheme Portal</h2>
-        <p class="card-desc">Discover central and state government welfare schemes based on your eligibility.</p>
-        <div class="card-footer">
-          <a href="https://www.myscheme.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="General Services">
-        <div class="card-top">
-          <span class="category-badge">General Services</span>
-          <span class="domain-tag">pgportal.gov.in</span>
-        </div>
-        <h2 class="card-title">CPGRAMS (Public Grievance)</h2>
-        <p class="card-desc">Lodge complaints against government departments and track resolution status 24x7.</p>
-        <div class="card-footer">
-          <a href="https://pgportal.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-card" data-category="General Services">
-        <div class="card-top">
-          <span class="category-badge">General Services</span>
-          <span class="domain-tag">rtionline.gov.in</span>
-        </div>
-        <h2 class="card-title">RTI Online</h2>
-        <p class="card-desc">File Right to Information (RTI) requests and first appeals with Central Ministries.</p>
-        <div class="card-footer">
-          <a href="https://rtionline.gov.in/" class="visit-btn" target="_blank" rel="noopener noreferrer">
-            Visit Portal <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- PASTE NEW SERVICE CARDS ABOVE THIS LINE -->
-    </section>
-
-    <!-- =======================================================================
-         EMPTY STATE: Shown when no services match search + category filter
-         ======================================================================= -->
+    <!-- EMPTY STATE -->
     <div id="emptyState" class="empty-state" hidden>
       <div class="empty-icon" aria-hidden="true">🔍</div>
       <h2>No services found</h2>
-      <p>No government portals matched your current search or category filter.</p>
+      <p id="emptyStateMsg">No government portals matched your current search or category filter.</p>
       <button type="button" id="resetFiltersBtn" class="reset-btn">Show All Services</button>
     </div>
   </main>
+
+  <!-- =========================================================================
+       REQUEST A PORTAL MODAL
+       ========================================================================= -->
+  <div id="requestModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">📩 Request a Government Portal</h2>
+        <button type="button" id="closeRequestModalBtn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">Koi official sarkari website missing hai? Niche details bharein, hum use verify karke directory mein add kar denge.</p>
+      <form id="portalRequestForm" class="modal-form">
+        <label class="form-label">
+          Portal / Service Name *
+          <input type="text" id="reqPortalName" class="form-input" placeholder="e.g., MP Online, Samagra Portal, Ayushman Card" required />
+        </label>
+        <label class="form-label">
+          Official Website URL (Optional)
+          <input type="url" id="reqPortalUrl" class="form-input" placeholder="https://example.gov.in" />
+        </label>
+        <label class="form-label">
+          Category
+          <input type="text" id="reqPortalCategory" class="form-input" placeholder="e.g., MP State Services, Identity, General Services" value="General Services" />
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="visit-btn">Submit via GitHub</button>
+          <button type="button" id="copyRequestBtn" class="secondary-btn">Copy Details</button>
+        </div>
+        <p id="requestFeedback" class="request-feedback" hidden></p>
+      </form>
+    </div>
+  </div>
 
   <!-- =========================================================================
        FOOTER
        ========================================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>OneClickNagrik</strong> &mdash; Independent quick-access directory to official Government of India portals.</p>
-      <p class="footer-sub">Always verify the official <code>.gov.in</code> / <code>.nic.in</code> domain before entering personal details.</p>
+      <div>
+        <p><strong>OneClickNagrik</strong> &mdash; Independent quick-access directory to official Government of India portals.</p>
+        <p class="footer-sub">Always verify the official <code>.gov.in</code> / <code>.nic.in</code> domain before entering personal details.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" id="installAppBtn" class="install-app-btn" hidden>📲 Install App</button>
+        <button type="button" id="footerRequestBtn" class="footer-link-btn">Request a Portal</button>
+        <a href="admin.html" class="footer-link-btn admin-footer-btn">Admin</a>
+      </div>
     </div>
   </footer>
 

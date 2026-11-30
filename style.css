@@ -1,7 +1,7 @@
 /* ==========================================================================
    OneClickNagrik — Stylesheet
-   Clean, mobile-responsive government-portal aesthetic
-   Palette: Deep Navy Blue, Saffron/Amber accents, Off-White background
+   Clean, mobile-responsive government-portal aesthetic + Dark Mode + PWA + Addons
+   Palette: Deep Navy Blue, Saffron/Amber accents, Off-White / Dark Slate
    ========================================================================== */
 
 :root {
@@ -17,13 +17,31 @@
   --text-main: #0f172a;
   --text-muted: #475569;
   --border-light: #e2e8f0;
+  --badge-bg: #e0e7ff;
+  --badge-text: #13315c;
+  --date-bg: #f1f5f9;
   --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.08);
   --shadow-md: 0 10px 25px -5px rgba(11, 37, 69, 0.12);
   --radius-md: 12px;
   --radius-pill: 9999px;
 }
 
-/* Base Reset */
+/* Dark Mode Theme Overrides */
+html.dark {
+  --bg-page: #0b1120;
+  --bg-card: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-light: #334155;
+  --saffron-soft: rgba(249, 115, 22, 0.12);
+  --india-green: #4ade80;
+  --badge-bg: rgba(59, 130, 246, 0.2);
+  --badge-text: #93c5fd;
+  --date-bg: #0f172a;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
 *,
 *::before,
 *::after {
@@ -40,6 +58,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .sr-only {
@@ -62,7 +81,96 @@ body {
 }
 
 /* ==========================================================================
-   Sticky Header & Search Bar
+   Announcement Banner & Maintenance Mode
+   ========================================================================== */
+.announcement-bar {
+  background-color: var(--saffron-dark);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.45rem 0;
+}
+
+.announcement-bar[hidden] {
+  display: none;
+}
+
+.announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.ann-pill {
+  background-color: var(--navy-900);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+}
+
+.announcement-inner a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.announcement-inner a:hover {
+  text-decoration: underline;
+}
+
+.maintenance-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: var(--navy-900);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.maintenance-overlay[hidden] {
+  display: none;
+}
+
+.maintenance-box {
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 4px solid var(--saffron);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+}
+
+.maintenance-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.maintenance-box h1 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.maintenance-box p {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-subtle-link {
+  color: #fed7aa;
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Sticky Header, Search Bar & Dark Mode Toggle
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -70,7 +178,7 @@ body {
   z-index: 100;
   background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
   color: #ffffff;
-  box-shadow: 0 4px 16px rgba(11, 37, 69, 0.18);
+  box-shadow: 0 4px 16px rgba(11, 37, 69, 0.22);
   border-top: 4px solid var(--saffron);
 }
 
@@ -126,11 +234,17 @@ body {
   color: #cbd5e1;
 }
 
-/* Search Input */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1 1 340px;
+  max-width: 520px;
+}
+
 .search-wrapper {
   position: relative;
-  flex: 1 1 300px;
-  max-width: 440px;
+  flex: 1;
 }
 
 .search-icon {
@@ -147,12 +261,18 @@ body {
   width: 100%;
   padding: 0.72rem 2.4rem 0.72rem 2.65rem;
   font-size: 0.95rem;
-  color: var(--text-main);
+  color: #0f172a;
   background-color: #ffffff;
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.dark .search-input {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
 }
 
 .search-input:focus {
@@ -183,8 +303,24 @@ body {
   display: none;
 }
 
-.clear-search-btn:hover {
-  background: #cbd5e1;
+.theme-toggle-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.62rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.22);
 }
 
 /* ==========================================================================
@@ -216,7 +352,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .tab-btn:hover {
@@ -232,7 +368,7 @@ body {
 }
 
 /* ==========================================================================
-   Notification Panel (Latest Updates & Sarkari Alerts)
+   Notification Panel
    ========================================================================== */
 .notification-panel {
   background-color: var(--bg-card);
@@ -242,6 +378,10 @@ body {
   box-shadow: var(--shadow-sm);
   margin-bottom: 1.5rem;
   overflow: hidden;
+}
+
+.notification-panel[hidden] {
+  display: none;
 }
 
 .notif-header {
@@ -263,7 +403,6 @@ body {
 .notif-title-group h2 {
   font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
 
 .live-badge {
@@ -316,11 +455,10 @@ body {
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   padding: 0.16rem 0.5rem;
   border-radius: 6px;
-  background-color: #e0e7ff;
-  color: var(--navy-800);
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
 }
 
 .notif-tag.tag-new {
@@ -335,14 +473,14 @@ body {
 }
 
 .notif-link {
-  color: var(--navy-900);
+  color: var(--text-main);
   font-weight: 600;
   text-decoration: none;
   flex: 1;
 }
 
 .notif-link:hover {
-  color: var(--saffron-dark);
+  color: var(--saffron);
   text-decoration: underline;
 }
 
@@ -357,13 +495,13 @@ body {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-muted);
-  background-color: #f1f5f9;
+  background-color: var(--date-bg);
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-pill);
 }
 
 /* ==========================================================================
-   Main Content & CSS Grid
+   Main Content & Service Cards (With Favorite Star + WhatsApp Share)
    ========================================================================== */
 .main-content {
   flex: 1;
@@ -382,8 +520,15 @@ body {
 
 .results-count {
   font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--navy-900);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .official-note {
@@ -391,24 +536,27 @@ body {
   color: var(--text-muted);
 }
 
-.official-note code {
-  background-color: #e2e8f0;
-  color: var(--navy-900);
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  font-weight: 600;
+.request-portal-btn {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--saffron);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
 }
 
-/* Responsive CSS Grid using repeat(auto-fit, minmax(260px, 1fr)) */
+.request-portal-btn:hover {
+  background-color: var(--saffron-dark);
+}
+
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
   gap: 1.25rem;
 }
 
-/* ==========================================================================
-   Service Card
-   ========================================================================== */
 .service-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-light);
@@ -422,14 +570,14 @@ body {
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-top-color 0.18s ease;
 }
 
+html.dark .service-card {
+  border-top-color: #3b82f6;
+}
+
 .service-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-top-color: var(--saffron);
-}
-
-.service-card[hidden] {
-  display: none;
 }
 
 .card-top {
@@ -437,7 +585,6 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
-  flex-wrap: nowrap;
 }
 
 .category-badge {
@@ -446,11 +593,18 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: var(--navy-800);
-  background-color: #e0e7ff;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-pill);
   white-space: nowrap;
+}
+
+.card-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .domain-tag {
@@ -462,10 +616,38 @@ body {
   text-overflow: ellipsis;
 }
 
+.fav-btn {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.fav-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--saffron);
+}
+
+.fav-btn.saved {
+  background-color: #fef3c7;
+  border-color: #f59e0b;
+  color: #d97706;
+}
+
 .card-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--navy-900);
+  color: var(--text-main);
   line-height: 1.3;
 }
 
@@ -477,6 +659,9 @@ body {
 
 .card-footer {
   padding-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .visit-btn {
@@ -490,27 +675,160 @@ body {
   font-weight: 700;
   color: #ffffff;
   background-color: var(--navy-900);
+  border: none;
   border-radius: 8px;
   text-decoration: none;
-  transition: background-color 0.18s ease, transform 0.12s ease;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+html.dark .visit-btn {
+  background-color: #2563eb;
 }
 
 .visit-btn:hover {
   background-color: var(--saffron-dark);
 }
 
-.visit-btn:focus-visible {
-  outline: 3px solid rgba(249, 115, 22, 0.45);
-  outline-offset: 2px;
+.share-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.75rem;
+  background-color: var(--date-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.share-btn:hover {
+  border-color: var(--india-green);
+  background-color: rgba(21, 128, 61, 0.1);
 }
 
 /* ==========================================================================
-   Empty State ("No services found")
+   Modal, Empty State & Footer
    ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(11, 37, 69, 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--saffron);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 440px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.modal-header h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--saffron);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.secondary-btn {
+  flex: 0 0 auto;
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background-color: var(--date-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  border-color: var(--saffron);
+}
+
+.request-feedback {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--india-green);
+  text-align: center;
+}
+
 .empty-state {
   text-align: center;
   background-color: var(--bg-card);
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--border-light);
   border-radius: var(--radius-md);
   padding: 3rem 1.5rem;
   margin-top: 1rem;
@@ -527,7 +845,6 @@ body {
 
 .empty-state h2 {
   font-size: 1.2rem;
-  color: var(--navy-900);
   margin-bottom: 0.35rem;
 }
 
@@ -548,13 +865,6 @@ body {
   cursor: pointer;
 }
 
-.reset-btn:hover {
-  background-color: var(--saffron-dark);
-}
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
 .site-footer {
   background-color: var(--navy-900);
   color: #cbd5e1;
@@ -568,7 +878,7 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.75rem 1rem;
 }
 
 .footer-inner strong {
@@ -580,34 +890,50 @@ body {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   Mobile Adjustments
-   ========================================================================== */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.footer-link-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-link-btn:hover {
+  background: var(--saffron);
+  border-color: var(--saffron);
+}
+
+.install-app-btn {
+  background: var(--saffron);
+  color: #ffffff;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.install-app-btn[hidden] {
+  display: none;
+}
+
 @media (max-width: 640px) {
-  .header-inner {
-    padding-top: 0.85rem;
-    padding-bottom: 0.85rem;
-  }
-
-  .brand-name {
-    font-size: 1.3rem;
-  }
-
-  .brand-tagline {
-    font-size: 0.82rem;
-  }
-
-  .search-wrapper {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
-
-  .notif-list li {
-    flex-wrap: wrap;
-    gap: 0.4rem 0.55rem;
-  }
-
-  .notif-date {
-    margin-left: auto;
-  }
+  .brand-name { font-size: 1.3rem; }
+  .brand-tagline { font-size: 0.82rem; }
+  .header-controls { flex: 1 1 100%; max-width: 100%; }
+  .theme-label { display: none; }
+  .notif-list li { flex-wrap: wrap; gap: 0.4rem 0.55rem; }
+  .notif-date { margin-left: auto; }
 }
