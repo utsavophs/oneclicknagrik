@@ -9,17 +9,6 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .csc-jump-nav {
-      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem;
-      padding: 0.85rem; background-color: var(--bg-card);
-      border: 1px solid var(--border-light); border-radius: var(--radius-md);
-    }
-    .jump-pill {
-      padding: 0.35rem 0.72rem; font-size: 0.78rem; font-weight: 700;
-      background-color: var(--date-bg); color: var(--text-main);
-      border: 1px solid var(--border-light); border-radius: var(--radius-pill); text-decoration: none;
-    }
-    .jump-pill:hover { background-color: var(--saffron); color: #ffffff; border-color: var(--saffron); }
     .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(335px, 1fr)); gap: 1.35rem; }
     .tool-box {
       background-color: var(--bg-card); border: 1px solid var(--border-light);
@@ -81,15 +70,6 @@
   </header>
 
   <main class="container main-content">
-    <nav class="csc-jump-nav" aria-label="Jump to Photo Tool">
-      <a href="#tool-sheet" class="jump-pill" data-i18n="j1">1. A4 Photo Sheet (12 / 16)</a>
-      <a href="#tool-kb" class="jump-pill" data-i18n="j2">2. Photo KB Resize</a>
-      <a href="#tool-bg" class="jump-pill" data-i18n="j3">3. Background White/Blue/Red</a>
-      <a href="#tool-crop" class="jump-pill" data-i18n="j4">4. Passport Crop (2x2 / 3.5x4.5)</a>
-      <a href="#tool-namedate" class="jump-pill" data-i18n="j5">5. Photo Par Naam + Date</a>
-      <a href="#tool-dpi" class="jump-pill" data-i18n="j6">6. 200 DPI + A4 Border</a>
-    </nav>
-
     <div class="tools-grid">
       <!-- TOOL 1 -->
       <section id="tool-sheet" class="tool-box">
@@ -244,7 +224,7 @@
         <div class="tool-row-2">
           <label class="form-label">
             <span data-i18n="lblName">Applicant Name *</span>
-            <input type="text" id="t8Name" class="form-input" placeholder="e.g., UTSAV DAHERIYA" />
+            <input type="text" id="t8Name" class="form-input" placeholder="e.g., RAHUL SHARMA" />
           </label>
           <label class="form-label">
             <span data-i18n="lblDate">Date (DOP / DOB) *</span>

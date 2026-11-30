@@ -11,17 +11,6 @@
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
   <style>
-    .csc-jump-nav {
-      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem;
-      padding: 0.85rem; background-color: var(--bg-card);
-      border: 1px solid var(--border-light); border-radius: var(--radius-md);
-    }
-    .jump-pill {
-      padding: 0.35rem 0.72rem; font-size: 0.78rem; font-weight: 700;
-      background-color: var(--date-bg); color: var(--text-main);
-      border: 1px solid var(--border-light); border-radius: var(--radius-pill); text-decoration: none;
-    }
-    .jump-pill:hover { background-color: var(--saffron); color: #ffffff; border-color: var(--saffron); }
     .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(335px, 1fr)); gap: 1.35rem; }
     .tool-box {
       background-color: var(--bg-card); border: 1px solid var(--border-light);
@@ -82,15 +71,6 @@
   </header>
 
   <main class="container main-content">
-    <nav class="csc-jump-nav" aria-label="Jump to PDF Tool">
-      <a href="#tool-aadhaar-fb" class="jump-pill" data-i18n="j1">1. Aadhaar Front+Back A4</a>
-      <a href="#tool-unlock" class="jump-pill" data-i18n="j2">2. Aadhaar PDF Unlock</a>
-      <a href="#tool-jpg2pdf" class="jump-pill" data-i18n="j3">3. JPG to PDF + Merge</a>
-      <a href="#tool-pdf-compress" class="jump-pill" data-i18n="j4">4. PDF Compress (MB→KB)</a>
-      <a href="#tool-age" class="jump-pill" data-i18n="j5">5. Exam Age Calculator</a>
-      <a href="#tool-linkcheck" class="jump-pill" data-i18n="j6">6. Fake vs Real Link Checker</a>
-    </nav>
-
     <div class="tools-grid">
       <!-- TOOL 1 -->
       <section id="tool-aadhaar-fb" class="tool-box">
@@ -129,7 +109,7 @@
 
         <label class="form-label" style="margin-bottom:0.75rem;">
           <span data-i18n="lblPdfPass">Enter PDF Password *</span>
-          <input type="text" id="t9Pass" class="form-input" placeholder="e.g., UTSA2007" />
+          <input type="text" id="t9Pass" class="form-input" placeholder="e.g., RAHU2006" />
         </label>
 
         <button type="button" id="t9Btn" class="visit-btn" data-i18n="d2b">Unlock &amp; Remove Password</button>
