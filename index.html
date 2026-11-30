@@ -7,45 +7,43 @@
   <meta name="google-site-verification" content="pFOeyiURFYblw2m2RlQjwgoL1phqjKLuPayp71X1Cmw" />
   <meta
     name="description"
-    content="OneClickNagrik — Citizens ke liye ek click me saari government services. Fast, verified directory of official Indian government portals."
+    content="OneClickNagrik — Har Nagrik Ka Digital Saathi. Verified Indian government portals, Required Documents Checklist, Photo Studio (6 Tools), PDF Studio (6 Tools) & Hindi/English support."
   />
-  <title>OneClickNagrik — Indian Government Services Directory</title>
+  <title>OneClickNagrik — Indian Government Services &amp; Citizen Tools</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Top Announcement Ticker (Controlled from Admin Panel) -->
+  <!-- Top Announcement Ticker -->
   <div id="announcementBar" class="announcement-bar" hidden>
     <div class="container announcement-inner">
       <span class="ann-pill">NOTICE</span>
-      <a id="announcementLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <a id="announcementLink" href="#"></a>
     </div>
   </div>
 
-  <!-- Maintenance Mode Screen (Controlled from Admin Panel) -->
+  <!-- Maintenance Mode Screen -->
   <div id="maintenanceOverlay" class="maintenance-overlay" hidden>
     <div class="maintenance-box">
       <div class="maintenance-icon">🛠️</div>
       <h1>OneClickNagrik — Scheduled Update</h1>
-      <p id="maintenanceText">Portal par naye sarkari links update ho rahe hain. Kripya thodi der baad check karein.</p>
+      <p id="maintenanceText">Portal par naye sarkari links update ho rahe hain.</p>
       <a href="admin.html" class="admin-subtle-link">Admin Login</a>
     </div>
   </div>
 
-  <!-- =========================================================================
-       STICKY HEADER: Brand, Tagline, Dark Mode Toggle & Live Search Bar
-       ========================================================================= -->
+  <!-- STICKY HEADER -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-block">
         <div class="brand-title-row">
           <span class="brand-emblem" aria-hidden="true">🇮🇳</span>
           <h1 class="brand-name">OneClickNagrik</h1>
-          <span class="verified-pill">Verified Directory</span>
+          <span class="verified-pill" data-i18n="verified">Verified Directory</span>
         </div>
-        <p id="siteTagline" class="brand-tagline">Citizens ke liye ek click me saari government services</p>
+        <p id="siteTagline" class="brand-tagline">Har Nagrik Ka Digital Saathi — Sabhi Sarkari Portals &amp; 12 CSC Tools Ek Click Mein</p>
       </div>
 
       <div class="header-controls">
@@ -63,55 +61,76 @@
             class="search-input"
             placeholder="Search Aadhaar, Voter ID, Passport, EPFO, GST..."
             autocomplete="off"
-            aria-label="Search government services by name, category, or description"
+            aria-label="Search government services"
           />
-          <button
-            type="button"
-            id="clearSearchBtn"
-            class="clear-search-btn"
-            aria-label="Clear search"
-            hidden
-          >
-            &times;
-          </button>
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
         </div>
 
-        <!-- Dark Mode Toggle Button -->
-        <button
-          type="button"
-          id="themeToggleBtn"
-          class="theme-toggle-btn"
-          aria-label="Toggle dark mode"
-          title="Switch Dark / Light Mode"
-        >
+        <!-- Hindi / English Language Toggle -->
+        <button type="button" id="langToggleBtn" class="theme-toggle-btn lang-toggle-btn" title="Switch Language (हिंदी / English)">
+          🌐 <span id="langLabel">हिंदी</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Switch Dark / Light Mode">
           <span id="themeIcon" aria-hidden="true">🌙</span>
           <span class="theme-label">Dark</span>
         </button>
       </div>
     </div>
 
-    <!-- =======================================================================
-         CATEGORY FILTER TABS (Generated dynamically + Saved Favorites tab)
-         ======================================================================= -->
-    <nav class="category-nav" aria-label="Service categories">
+    <!-- TOP PAGE NAVIGATION + CATEGORY FILTER TABS -->
+    <nav class="category-nav" aria-label="Pages and categories">
       <div class="container category-tabs" id="categoryTabs" role="tablist">
-        <button type="button" class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
-        <button type="button" class="tab-btn" data-category="Saved" role="tab" aria-selected="false">⭐ Saved (<span id="savedCount">0</span>)</button>
+        <a href="index.html" class="tab-btn active" style="text-decoration:none;">🏛️ <span data-i18n="navPortals">1. Portals</span></a>
+        <a href="photo-tools.html" class="tab-btn studio-tab" style="text-decoration:none;">📸 <span data-i18n="navPhotoTools">2. Photo Studio (6)</span></a>
+        <a href="pdf-tools.html" class="tab-btn studio-tab" style="text-decoration:none;">📄 <span data-i18n="navPdfTools">3. PDF &amp; Doc Studio (6)</span></a>
+        <span class="nav-divider">|</span>
+        <button type="button" class="tab-btn active" data-category="All" role="tab" aria-selected="true" data-i18n="tabAll">All</button>
+        <button type="button" class="tab-btn" data-category="Saved" role="tab" aria-selected="false">⭐ <span data-i18n="tabSaved">Saved</span> (<span id="savedCount">0</span>)</button>
       </div>
     </nav>
   </header>
 
-  <!-- =========================================================================
-       MAIN CONTENT: Notification Panel, Results Bar & Dynamic Service Cards Grid
-       ========================================================================= -->
+  <!-- MAIN CONTENT -->
   <main class="container main-content">
 
-    <!-- LATEST UPDATES / NOTIFICATION PANEL (Loaded dynamically from news.json) -->
+    <!-- 2-PAGE CSC STUDIO & HELPLINE QUICK CARDS -->
+    <section class="citizen-tools-strip" aria-label="CSC Photo Studio, PDF Studio and Helplines">
+      <a href="photo-tools.html" class="utility-chip highlight-chip">
+        <span class="chip-icon">📸</span>
+        <div>
+          <strong data-i18n="cardPhotoStudioTitle">Page 2: Photo &amp; Print Studio (6 Tools)</strong>
+          <small data-i18n="cardPhotoStudioSub">12 Photo Sheet (4x6/A4), KB Resize, White/Blue/Red BG, Crop, Naam+Date</small>
+        </div>
+        <span class="chip-arrow">&rarr;</span>
+      </a>
+
+      <a href="pdf-tools.html" class="utility-chip highlight-chip-blue">
+        <span class="chip-icon">📄</span>
+        <div>
+          <strong data-i18n="cardPdfStudioTitle">Page 3: PDF &amp; Doc Studio (6 Tools)</strong>
+          <small data-i18n="cardPdfStudioSub">Aadhaar Front+Back A4, PDF Unlock, Compress, Merge, 200 DPI, Age Calc</small>
+        </div>
+        <span class="chip-arrow">&rarr;</span>
+      </a>
+
+      <button type="button" id="openHelplineModalBtn" class="utility-chip helpline-chip">
+        <span class="chip-icon">🚨</span>
+        <div>
+          <strong data-i18n="helplineTitle">Emergency Helplines</strong>
+          <small data-i18n="helplineSub">112 • 108 • 1930 Cyber • 139 Rail</small>
+        </div>
+        <span class="chip-arrow">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- LATEST UPDATES / NOTIFICATION PANEL -->
     <section id="notificationSection" class="notification-panel" aria-label="Latest Updates and Alerts">
       <div class="notif-header">
         <div class="notif-title-group">
           <span aria-hidden="true">🔔</span>
-          <h2>Latest Updates &amp; Sarkari Alerts</h2>
+          <h2 data-i18n="notifHeading">Latest Updates &amp; Sarkari Alerts</h2>
         </div>
         <span class="live-badge">LIVE</span>
       </div>
@@ -123,28 +142,64 @@
     <div class="results-bar">
       <p id="resultsCount" class="results-count" aria-live="polite">Loading official portals...</p>
       <div class="results-actions">
-        <span class="official-note">All links open official portals in a new tab</span>
-        <button type="button" id="openRequestModalBtn" class="request-portal-btn">
+        <span class="official-note" data-i18n="officialNote">Tap 'Docs 📋' on any card to see required documents</span>
+        <button type="button" id="openRequestModalBtn" class="request-portal-btn" data-i18n="reqPortalBtn">
           + Request a Portal
         </button>
       </div>
     </div>
 
-    <!-- Dynamic Service Cards Grid (Loaded from services.json) -->
+    <!-- Dynamic Service Cards Grid -->
     <section id="servicesGrid" class="services-grid" aria-label="Government service portals"></section>
 
     <!-- EMPTY STATE -->
     <div id="emptyState" class="empty-state" hidden>
       <div class="empty-icon" aria-hidden="true">🔍</div>
-      <h2>No services found</h2>
+      <h2 data-i18n="noServicesTitle">No services found</h2>
       <p id="emptyStateMsg">No government portals matched your current search or category filter.</p>
-      <button type="button" id="resetFiltersBtn" class="reset-btn">Show All Services</button>
+      <button type="button" id="resetFiltersBtn" class="reset-btn" data-i18n="showAllBtn">Show All Services</button>
     </div>
   </main>
 
-  <!-- =========================================================================
-       REQUEST A PORTAL MODAL
-       ========================================================================= -->
+  <!-- REQUIRED DOCUMENTS CHECKLIST POPUP MODAL -->
+  <div id="docsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="docsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="docsModalTitle">📋 Required Documents</h2>
+        <button type="button" id="closeDocsModalBtn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <p id="docsModalSubtitle" class="modal-desc"></p>
+      <ul id="docsChecklist" class="docs-checklist"></ul>
+      <div class="modal-actions" style="margin-top:1rem;">
+        <a id="docsProceedLink" href="#" target="_blank" rel="noopener noreferrer" class="visit-btn">
+          Proceed to Official Portal &rarr;
+        </a>
+        <button type="button" id="copyDocsBtn" class="secondary-btn" title="Copy checklist">Copy</button>
+      </div>
+      <p id="docsCopyFeedback" class="request-feedback" style="margin-top:0.5rem;" hidden></p>
+    </div>
+  </div>
+
+  <!-- EMERGENCY HELPLINE MODAL -->
+  <div id="helplineModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="helplineModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helplineModalTitle">🚨 National Emergency &amp; Toll-Free Numbers</h2>
+        <button type="button" id="closeHelplineModalBtn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">Kisi bhi number par tap karke seedha call lagayein (24x7 Toll-Free):</p>
+      <div class="helpline-grid">
+        <a href="tel:112" class="helpline-item"><strong>112</strong><span>National Emergency (Police/Fire)</span></a>
+        <a href="tel:108" class="helpline-item"><strong>108</strong><span>Ambulance / Medical Emergency</span></a>
+        <a href="tel:1930" class="helpline-item"><strong>1930</strong><span>Cyber Crime Fraud Helpline</span></a>
+        <a href="tel:1090" class="helpline-item"><strong>1090</strong><span>Women Power / Safety Helpline</span></a>
+        <a href="tel:139" class="helpline-item"><strong>139</strong><span>Indian Railways Inquiry &amp; Help</span></a>
+        <a href="tel:1947" class="helpline-item"><strong>1947</strong><span>UIDAI Aadhaar Toll-Free</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUEST A PORTAL MODAL -->
   <div id="requestModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -174,16 +229,17 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       FOOTER
-       ========================================================================= -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p><strong>OneClickNagrik</strong> &mdash; Independent quick-access directory to official Government of India portals.</p>
+        <p><strong>OneClickNagrik</strong> &mdash; Official Government Portals &amp; Offline CSC Tools Suite.</p>
         <p class="footer-sub">Always verify the official <code>.gov.in</code> / <code>.nic.in</code> domain before entering personal details.</p>
+        <p id="creatorCreditLine" class="creator-credit">Crafted with 🇮🇳 for Digital India by <strong>Utsav Daheriya</strong></p>
       </div>
       <div class="footer-links">
+        <a href="photo-tools.html" class="footer-link-btn">📸 Photo Studio</a>
+        <a href="pdf-tools.html" class="footer-link-btn">📄 PDF Studio</a>
         <button type="button" id="installAppBtn" class="install-app-btn" hidden>📲 Install App</button>
         <button type="button" id="footerRequestBtn" class="footer-link-btn">Request a Portal</button>
         <a href="admin.html" class="footer-link-btn admin-footer-btn">Admin</a>

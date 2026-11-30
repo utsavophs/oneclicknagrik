@@ -5,7 +5,13 @@
     "title": "UIDAI (Aadhaar)",
     "domain": "uidai.gov.in",
     "url": "https://uidai.gov.in/",
-    "desc": "Download e-Aadhaar, book update appointments, and manage biometric security."
+    "desc": "Download e-Aadhaar, book update appointments, and manage biometric security.",
+    "desc_hi": "ई-आधार डाउनलोड करें, अपडेट अपॉइंटमेंट बुक करें और बायोमेट्रिक सुरक्षा प्रबंधित करें।",
+    "requiredDocs": [
+      "Aadhaar Number / Enrolment ID (EID)",
+      "Registered Mobile Number (for OTP)",
+      "Proof of Identity / Address (for updates)"
+    ]
   },
   {
     "id": "myaadhaar",
@@ -13,7 +19,13 @@
     "title": "myAadhaar Portal",
     "domain": "myaadhaar.uidai.gov.in",
     "url": "https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en",
-    "desc": "Self-service portal to download e-Aadhaar, order PVC cards, and update address."
+    "desc": "Self-service portal to download e-Aadhaar, order PVC cards, and update address.",
+    "desc_hi": "ई-आधार डाउनलोड करने, पीवीसी कार्ड ऑर्डर करने और पता अपडेट करने का सेल्फ-सर्विस पोर्टल।",
+    "requiredDocs": [
+      "12-Digit Aadhaar Number",
+      "Aadhaar-linked Mobile Number for OTP",
+      "Address Proof PDF (Voter ID / Ration Card / Electricity Bill)"
+    ]
   },
   {
     "id": "voters",
@@ -21,7 +33,13 @@
     "title": "Voters' Service Portal (ECI)",
     "domain": "voters.eci.gov.in",
     "url": "https://voters.eci.gov.in/",
-    "desc": "Register as a new voter, download e-EPIC card, and update electoral roll details."
+    "desc": "Register as a new voter, download e-EPIC card, and update electoral roll details.",
+    "desc_hi": "नए मतदाता के रूप में पंजीकरण करें, ई-ईपीआईसी कार्ड डाउनलोड करें और विवरण अपडेट करें।",
+    "requiredDocs": [
+      "Recent Passport-size Photo",
+      "Age Proof (10th Marksheet / Birth Certificate / Aadhaar)",
+      "Address Proof & Mobile Number"
+    ]
   },
   {
     "id": "nfsa",
@@ -29,7 +47,13 @@
     "title": "NFSA (Ration Card)",
     "domain": "nfsa.gov.in",
     "url": "https://nfsa.gov.in/sso/frmPublicLogin.aspx",
-    "desc": "Access One Nation One Ration Card, public login, and food security services."
+    "desc": "Access One Nation One Ration Card, public login, and food security services.",
+    "desc_hi": "वन नेशन वन राशन कार्ड, पब्लिक लॉगिन और खाद्य सुरक्षा सेवाओं का उपयोग करें।",
+    "requiredDocs": [
+      "Aadhaar Card of All Family Members",
+      "Samagra ID / Family ID",
+      "Income Certificate & Mobile Number"
+    ]
   },
   {
     "id": "digilocker",
@@ -37,7 +61,13 @@
     "title": "DigiLocker",
     "domain": "digilocker.gov.in",
     "url": "https://www.digilocker.gov.in/",
-    "desc": "Access, share, and verify official digital documents and certificates paperlessly."
+    "desc": "Access, share, and verify official digital documents and certificates paperlessly.",
+    "desc_hi": "आधिकारिक डिजिटल दस्तावेज़ और प्रमाणपत्र बिना कागज़ के प्राप्त और सत्यापित करें।",
+    "requiredDocs": [
+      "Aadhaar Number",
+      "Mobile Number linked with Aadhaar",
+      "Board Roll Number / PAN / DL Number (to fetch docs)"
+    ]
   },
   {
     "id": "meripehchaan",
@@ -45,7 +75,12 @@
     "title": "MeriPehchaan (NSSO)",
     "domain": "meripehchaan.gov.in",
     "url": "https://meripehchaan.gov.in/",
-    "desc": "National Single Sign-On platform for secure access across central and state portals."
+    "desc": "National Single Sign-On platform for secure access across central and state portals.",
+    "desc_hi": "केंद्रीय और राज्य पोर्टलों पर सुरक्षित लॉगिन के लिए नेशनल सिंगल साइन-ऑन प्लेटफॉर्म।",
+    "requiredDocs": [
+      "Mobile Number or Email ID",
+      "DigiLocker / Jan Parichay Account Credentials"
+    ]
   },
   {
     "id": "abc",
@@ -53,7 +88,13 @@
     "title": "Academic Bank of Credits",
     "domain": "abc.gov.in",
     "url": "https://www.abc.gov.in/",
-    "desc": "Manage APAAR ID and store verified digital academic credits and certificates."
+    "desc": "Manage APAAR ID and store verified digital academic credits and certificates.",
+    "desc_hi": "अपार (APAAR) आईडी प्रबंधित करें और सत्यापित शैक्षणिक क्रेडिट संग्रहीत करें।",
+    "requiredDocs": [
+      "DigiLocker Account (Aadhaar verified)",
+      "College / University Name & Enrollment Number",
+      "Admission Year"
+    ]
   },
   {
     "id": "eshram",
@@ -61,7 +102,13 @@
     "title": "e-Shram Portal",
     "domain": "eshram.gov.in",
     "url": "https://eshram.gov.in/",
-    "desc": "Register for Universal Account Number (UAN) and download digital e-Shram card."
+    "desc": "Register for Universal Account Number (UAN) and download digital e-Shram card.",
+    "desc_hi": "यूनिवर्सल अकाउंट नंबर (UAN) के लिए पंजीकरण करें और ई-श्रम कार्ड डाउनलोड करें।",
+    "requiredDocs": [
+      "Aadhaar Card",
+      "Aadhaar-linked Mobile Number",
+      "Bank Account Number & IFSC Code"
+    ]
   },
   {
     "id": "passport",
@@ -69,7 +116,13 @@
     "title": "Passport Seva",
     "domain": "passportindia.gov.in",
     "url": "https://www.passportindia.gov.in/",
-    "desc": "Apply for new passports, renewals, police clearance, and track application status."
+    "desc": "Apply for new passports, renewals, police clearance, and track application status.",
+    "desc_hi": "नए पासपोर्ट, नवीनीकरण, पुलिस क्लीयरेंस के लिए आवेदन करें और स्थिति ट्रैक करें।",
+    "requiredDocs": [
+      "Aadhaar Card / Voter ID (Address Proof)",
+      "10th Marksheet (for ECNR / Date of Birth Proof)",
+      "PAN Card / Bank Passbook"
+    ]
   },
   {
     "id": "irctc",
@@ -77,7 +130,13 @@
     "title": "IRCTC (Indian Railways)",
     "domain": "irctc.co.in",
     "url": "https://www.irctc.co.in/",
-    "desc": "Official Indian Railways portal for train ticket booking, PNR, and cancellations."
+    "desc": "Official Indian Railways portal for train ticket booking, PNR, and cancellations.",
+    "desc_hi": "ट्रेन टिकट बुकिंग, पीएनआर स्टेटस और रद्दीकरण के लिए आधिकारिक भारतीय रेल पोर्टल।",
+    "requiredDocs": [
+      "IRCTC User ID & Password",
+      "Valid ID Card (Aadhaar/PAN/Voter ID) during travel",
+      "UPI / Debit Card / NetBanking for payment"
+    ]
   },
   {
     "id": "evisa",
@@ -85,7 +144,13 @@
     "title": "Indian Visa Online (e-Visa)",
     "domain": "indianvisaonline.gov.in",
     "url": "https://indianvisaonline.gov.in/evisa/",
-    "desc": "Official Government of India portal for e-Visa applications and arrival cards."
+    "desc": "Official Government of India portal for e-Visa applications and arrival cards.",
+    "desc_hi": "ई-वीज़ा आवेदन और अराइवल कार्ड के लिए भारत सरकार का आधिकारिक पोर्टल।",
+    "requiredDocs": [
+      "Valid Passport (6+ months validity)",
+      "Digital Passport-size Photo",
+      "Scanned Passport Bio Page PDF"
+    ]
   },
   {
     "id": "efrro",
@@ -93,7 +158,13 @@
     "title": "e-FRRO (Immigration)",
     "domain": "indianfrro.gov.in",
     "url": "https://indianfrro.gov.in/",
-    "desc": "Online visa extension, registration, and exit permit services for foreign nationals."
+    "desc": "Online visa extension, registration, and exit permit services for foreign nationals.",
+    "desc_hi": "विदेशी नागरिकों के लिए ऑनलाइन वीज़ा विस्तार, पंजीकरण और एग्जिट परमिट सेवाएं।",
+    "requiredDocs": [
+      "Passport & Valid Indian Visa Copy",
+      "Applicant Photo",
+      "Residential / Hotel Registration Proof (Form C)"
+    ]
   },
   {
     "id": "parivahan",
@@ -101,7 +172,13 @@
     "title": "Parivahan Seva",
     "domain": "parivahan.gov.in",
     "url": "https://parivahan.gov.in/",
-    "desc": "Centralized portal for driving licences, vehicle registration, and RTO services."
+    "desc": "Centralized portal for driving licences, vehicle registration, and RTO services.",
+    "desc_hi": "ड्राइविंग लाइसेंस, वाहन पंजीकरण और आरटीओ सेवाओं के लिए केंद्रीय पोर्टल।",
+    "requiredDocs": [
+      "Aadhaar Card (for e-KYC)",
+      "Vehicle Registration Number / DL Number",
+      "Registered Mobile Number"
+    ]
   },
   {
     "id": "sarathi",
@@ -109,7 +186,13 @@
     "title": "Sarathi Parivahan (DL)",
     "domain": "sarathi.parivahan.gov.in",
     "url": "https://sarathi.parivahan.gov.in/sarathiservice/vsc/sarathiHomePublic.do",
-    "desc": "Apply for learner's licence, driving licence renewal, and duplicate DL online."
+    "desc": "Apply for learner's licence, driving licence renewal, and duplicate DL online.",
+    "desc_hi": "लर्नर लाइसेंस, ड्राइविंग लाइसेंस नवीनीकरण और डुप्लीकेट डीएल के लिए ऑनलाइन आवेदन करें।",
+    "requiredDocs": [
+      "Aadhaar Card (e-KYC)",
+      "Age Proof (10th Marksheet / Birth Certificate)",
+      "Passport Photo & Signature (JPG)"
+    ]
   },
   {
     "id": "vahan",
@@ -117,7 +200,13 @@
     "title": "Vahan Citizen Services (RC)",
     "domain": "vahan.parivahan.gov.in",
     "url": "https://vahan.parivahan.gov.in/vahanservice/vahan/",
-    "desc": "Vehicle RC transfer, address change, NOC, and road tax payment services."
+    "desc": "Vehicle RC transfer, address change, NOC, and road tax payment services.",
+    "desc_hi": "वाहन आरसी ट्रांसफर, पता परिवर्तन, एनओसी और रोड टैक्स भुगतान सेवाएं।",
+    "requiredDocs": [
+      "Vehicle Registration Number & Chassis Number (Last 5 digits)",
+      "Valid Insurance & PUC Certificate",
+      "Aadhaar Card"
+    ]
   },
   {
     "id": "echallan",
@@ -125,7 +214,12 @@
     "title": "NextGen e-Challan",
     "domain": "echallan.parivahan.nic.in",
     "url": "https://echallan.parivahan.nic.in/challan/challan-services",
-    "desc": "Check pending traffic challan status and pay fines online securely."
+    "desc": "Check pending traffic challan status and pay fines online securely.",
+    "desc_hi": "लंबित ट्रैफिक चालान की स्थिति जांचें और ऑनलाइन सुरक्षित रूप से जुर्माना भरें।",
+    "requiredDocs": [
+      "Challan Number OR Vehicle Number OR DL Number",
+      "Mobile Number for OTP Verification"
+    ]
   },
   {
     "id": "nhai",
@@ -133,7 +227,11 @@
     "title": "NHAI (National Highways)",
     "domain": "nhai.gov.in",
     "url": "https://nhai.gov.in/",
-    "desc": "National Highways Authority of India portal for highway info and toll updates."
+    "desc": "National Highways Authority of India portal for highway info and toll updates.",
+    "desc_hi": "राजमार्ग जानकारी और टोल अपडेट के लिए भारतीय राष्ट्रीय राजमार्ग प्राधिकरण पोर्टल।",
+    "requiredDocs": [
+      "Vehicle RC & FASTag ID (for toll queries)"
+    ]
   },
   {
     "id": "incometax",
@@ -141,7 +239,13 @@
     "title": "Income Tax e-Filing",
     "domain": "incometax.gov.in",
     "url": "https://www.incometax.gov.in/iec/foportal/",
-    "desc": "File Income Tax Returns (ITR), verify PAN-Aadhaar links, and track tax refunds."
+    "desc": "File Income Tax Returns (ITR), verify PAN-Aadhaar links, and track tax refunds.",
+    "desc_hi": "आयकर रिटर्न (ITR) दाखिल करें, पैन-आधार लिंक जांचें और टैक्स रिफंड ट्रैक करें।",
+    "requiredDocs": [
+      "PAN Card & Aadhaar Card",
+      "Form 16 / Bank Interest Statement",
+      "Bank Account & IFSC (for refund)"
+    ]
   },
   {
     "id": "gst",
@@ -149,7 +253,13 @@
     "title": "GST Portal",
     "domain": "gst.gov.in",
     "url": "https://www.gst.gov.in/help/enrollmentwithgst",
-    "desc": "Goods and Services Tax registration, return filing, and GSTIN services."
+    "desc": "Goods and Services Tax registration, return filing, and GSTIN services.",
+    "desc_hi": "वस्तु एवं सेवा कर (GST) पंजीकरण, रिटर्न फाइलिंग और GSTIN सेवाएं।",
+    "requiredDocs": [
+      "PAN Card & Aadhaar of Proprietor/Partners",
+      "Business Address Proof (Electricity Bill / Rent Agreement)",
+      "Cancelled Cheque / Bank Statement"
+    ]
   },
   {
     "id": "epfo",
@@ -157,7 +267,13 @@
     "title": "EPFO (Provident Fund)",
     "domain": "epfo.gov.in",
     "url": "https://www.epfo.gov.in/",
-    "desc": "Check PF passbook, UAN services, pension, and online claim status."
+    "desc": "Check PF passbook, UAN services, pension, and online claim status.",
+    "desc_hi": "पीएफ पासबुक, यूएएन सेवाएं, पेंशन और ऑनलाइन क्लेम स्टेटस जांचें।",
+    "requiredDocs": [
+      "12-Digit UAN (Universal Account Number) & Password",
+      "Aadhaar-linked Mobile Number",
+      "Verified Bank Account & PAN in KYC"
+    ]
   },
   {
     "id": "jansamarth",
@@ -165,7 +281,13 @@
     "title": "JanSamarth Portal",
     "domain": "jansamarth.in",
     "url": "https://www.jansamarth.in/home",
-    "desc": "Check eligibility and apply online for 16 credit-linked government loan schemes."
+    "desc": "Check eligibility and apply online for 16 credit-linked government loan schemes.",
+    "desc_hi": "16 सरकारी ऋण योजनाओं के लिए पात्रता जांचें और ऑनलाइन आवेदन करें।",
+    "requiredDocs": [
+      "Aadhaar Card & PAN Card",
+      "Bank Statement (Last 6 Months)",
+      "Income / Business / Education Proof"
+    ]
   },
   {
     "id": "pmkisan",
@@ -173,7 +295,13 @@
     "title": "PM-KISAN Samman Nidhi",
     "domain": "pmkisan.gov.in",
     "url": "https://pmkisan.gov.in/",
-    "desc": "Farmer registration, e-KYC, and beneficiary instalment status check."
+    "desc": "Farmer registration, e-KYC, and beneficiary instalment status check.",
+    "desc_hi": "किसान पंजीकरण, ई-केवाईसी और लाभार्थी किस्त की स्थिति जांचें।",
+    "requiredDocs": [
+      "Aadhaar Card",
+      "Land Ownership Papers (Khasra / Khatauni)",
+      "Aadhaar-seeded Bank Account"
+    ]
   },
   {
     "id": "indiagov",
@@ -181,7 +309,11 @@
     "title": "National Portal of India",
     "domain": "india.gov.in",
     "url": "https://india.gov.in/",
-    "desc": "Single-window access to information and services offered by the Government of India."
+    "desc": "Single-window access to information and services offered by the Government of India.",
+    "desc_hi": "भारत सरकार द्वारा दी जाने वाली सभी जानकारी और सेवाओं का एकीकृत पोर्टल।",
+    "requiredDocs": [
+      "No documents needed for browsing"
+    ]
   },
   {
     "id": "umang",
@@ -189,7 +321,12 @@
     "title": "UMANG",
     "domain": "web.umang.gov.in",
     "url": "https://web.umang.gov.in/",
-    "desc": "Unified platform for accessing central, state, and local e-Governance services."
+    "desc": "Unified platform for accessing central, state, and local e-Governance services.",
+    "desc_hi": "केंद्रीय, राज्य और स्थानीय ई-गवर्नेंस सेवाओं तक पहुंचने के लिए एकीकृत प्लेटफॉर्म।",
+    "requiredDocs": [
+      "Mobile Number (for MPIN login)",
+      "Aadhaar / DigiLocker ID"
+    ]
   },
   {
     "id": "mygov",
@@ -197,7 +334,11 @@
     "title": "MyGov India",
     "domain": "mygov.in",
     "url": "https://www.mygov.in/",
-    "desc": "Citizen engagement platform for participating in governance, polls, and initiatives."
+    "desc": "Citizen engagement platform for participating in governance, polls, and initiatives.",
+    "desc_hi": "शासन, सर्वेक्षण और सरकारी पहलों में भाग लेने के लिए नागरिक मंच।",
+    "requiredDocs": [
+      "Mobile Number or Email ID"
+    ]
   },
   {
     "id": "myscheme",
@@ -205,7 +346,11 @@
     "title": "myScheme Portal",
     "domain": "myscheme.gov.in",
     "url": "https://www.myscheme.gov.in/",
-    "desc": "Discover central and state government welfare schemes based on your eligibility."
+    "desc": "Discover central and state government welfare schemes based on your eligibility.",
+    "desc_hi": "अपनी पात्रता के आधार पर केंद्र और राज्य सरकार की कल्याणकारी योजनाएं खोजें।",
+    "requiredDocs": [
+      "Basic Details (Age, State, Income, Category) to check eligibility"
+    ]
   },
   {
     "id": "pgportal",
@@ -213,7 +358,12 @@
     "title": "CPGRAMS (Public Grievance)",
     "domain": "pgportal.gov.in",
     "url": "https://pgportal.gov.in/",
-    "desc": "Lodge complaints against government departments and track resolution status 24x7."
+    "desc": "Lodge complaints against government departments and track resolution status 24x7.",
+    "desc_hi": "सरकारी विभागों के खिलाफ शिकायत दर्ज करें और 24x7 समाधान स्थिति ट्रैक करें।",
+    "requiredDocs": [
+      "Mobile Number & Email ID",
+      "Supporting Complaint Document PDF (Optional)"
+    ]
   },
   {
     "id": "rtionline",
@@ -221,6 +371,11 @@
     "title": "RTI Online",
     "domain": "rtionline.gov.in",
     "url": "https://rtionline.gov.in/",
-    "desc": "File Right to Information (RTI) requests and first appeals with Central Ministries."
+    "desc": "File Right to Information (RTI) requests and first appeals with Central Ministries.",
+    "desc_hi": "केंद्रीय मंत्रालयों में सूचना का अधिकार (RTI) आवेदन और प्रथम अपील दाखिल करें।",
+    "requiredDocs": [
+      "Applicant Name & Address",
+      "₹10 Online Fee (Free for BPL Card holders with BPL proof)"
+    ]
   }
 ]

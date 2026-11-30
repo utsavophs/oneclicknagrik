@@ -1,7 +1,7 @@
 {
-  "name": "OneClickNagrik \u2014 Indian Government Services",
+  "name": "OneClickNagrik \u2014 Indian Government Services & 12 CSC Tools",
   "short_name": "OneClickNagrik",
-  "description": "Citizens ke liye ek click me saari official government services.",
+  "description": "Har Nagrik Ka Digital Saathi \u2014 Sabhi Sarkari Portals, Photo Studio (6 Tools) & PDF Studio (6 Tools).",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b2545",

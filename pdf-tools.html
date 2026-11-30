@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta name="description" content="CSC PDF & Document Studio (6 Offline Tools) — Aadhaar Front+Back A4 Print, PDF Password Unlock, JPG to PDF + Merge, PDF Compress (MB to KB), Exam Age Calculator & Fake Link Checker." />
+  <title>Page 3: PDF &amp; Document Studio (6 Tools) | OneClickNagrik</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <style>
+    .csc-jump-nav {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem;
+      padding: 0.85rem; background-color: var(--bg-card);
+      border: 1px solid var(--border-light); border-radius: var(--radius-md);
+    }
+    .jump-pill {
+      padding: 0.35rem 0.72rem; font-size: 0.78rem; font-weight: 700;
+      background-color: var(--date-bg); color: var(--text-main);
+      border: 1px solid var(--border-light); border-radius: var(--radius-pill); text-decoration: none;
+    }
+    .jump-pill:hover { background-color: var(--saffron); color: #ffffff; border-color: var(--saffron); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(335px, 1fr)); gap: 1.35rem; }
+    .tool-box {
+      background-color: var(--bg-card); border: 1px solid var(--border-light);
+      border-top: 4px solid #2563eb; border-radius: var(--radius-md);
+      padding: 1.35rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      scroll-margin-top: 110px;
+    }
+    .tool-num-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
+      background-color: #1d4ed8; color: #ffffff;
+      padding: 0.14rem 0.5rem; border-radius: 6px; margin-bottom: 0.35rem;
+    }
+    .tool-box h2 { font-size: 1.12rem; margin-bottom: 0.3rem; }
+    .tool-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+    .tool-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
+    .preview-box {
+      margin-top: 0.95rem; padding: 0.85rem; background-color: var(--bg-page);
+      border: 1px dashed var(--border-light); border-radius: 8px; text-align: center;
+    }
+    .preview-box img { max-width: 100%; max-height: 220px; border-radius: 6px; margin-bottom: 0.55rem; border: 1px solid var(--border-light); }
+    .info-pill { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--india-green); }
+    .age-result-card {
+      margin-top: 0.95rem; padding: 0.95rem; background-color: var(--saffron-soft);
+      border: 1px solid var(--saffron); border-radius: 8px;
+    }
+    .age-big { font-size: 1.18rem; font-weight: 800; color: var(--saffron-dark); }
+    .link-result-safe { margin-top: 0.9rem; padding: 0.85rem; border-radius: 8px; background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 0.85rem; }
+    .link-result-warn { margin-top: 0.9rem; padding: 0.85rem; border-radius: 8px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-emblem">📄</span>
+          <h1 class="brand-name">PDF &amp; Document Studio</h1>
+          <span class="verified-pill">Page 3 • 6 Tools</span>
+        </div>
+        <p class="brand-tagline">Aadhaar Front+Back A4, PDF Unlock, JPG to PDF + Merge, PDF Compress, Age Calc &amp; Link Checker</p>
+      </div>
+      <div class="admin-top-actions" style="display:flex;gap:0.5rem;">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+
+    <!-- 3-PAGE SWITCHER BAR -->
+    <nav class="category-nav" aria-label="Switch Studio Page">
+      <div class="container category-tabs">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;">🏛️ 1. Portals Home</a>
+        <a href="photo-tools.html" class="tab-btn" style="text-decoration:none;">📸 2. Photo Studio (6)</a>
+        <a href="pdf-tools.html" class="tab-btn active" style="text-decoration:none;">📄 3. PDF &amp; Doc Studio (6)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <nav class="csc-jump-nav" aria-label="Jump to PDF Tool">
+      <a href="#tool-aadhaar-fb" class="jump-pill">1. Aadhaar Front+Back A4</a>
+      <a href="#tool-unlock" class="jump-pill">2. Aadhaar PDF Unlock</a>
+      <a href="#tool-jpg2pdf" class="jump-pill">3. JPG to PDF + Merge</a>
+      <a href="#tool-pdf-compress" class="jump-pill">4. PDF Compress (MB→KB)</a>
+      <a href="#tool-age" class="jump-pill">5. Exam Age Calculator</a>
+      <a href="#tool-linkcheck" class="jump-pill">6. Fake vs Real Link Checker</a>
+    </nav>
+
+    <div class="tools-grid">
+      <!-- TOOL 1: AADHAAR FRONT + BACK EK PAGE PE PRINT (A4 SETTING) -->
+      <section id="tool-aadhaar-fb" class="tool-box">
+        <div><span class="tool-num-badge">DOC TOOL #1</span></div>
+        <h2>🪪 Aadhaar / Voter ID Front + Back Ek Page Pe (A4)</h2>
+        <p class="tool-sub">Card ke Front aur Back dono photos ko ek hi A4 page par exact smart-card size (85.6×54mm) aur cutting border mein set karein.</p>
+
+        <div class="tool-row-2">
+          <label class="form-label">
+            1. Front Side Photo *
+            <input type="file" id="t7Front" accept="image/*" class="form-input" />
+          </label>
+          <label class="form-label">
+            2. Back Side Photo *
+            <input type="file" id="t7Back" accept="image/*" class="form-input" />
+          </label>
+        </div>
+
+        <button type="button" id="t7Btn" class="visit-btn">Combine Front + Back on A4</button>
+        <div id="t7Out" class="preview-box" hidden>
+          <img id="t7Img" alt="A4 Front Back Preview" />
+          <a id="t7Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Card-Front-Back-A4.jpg">⬇️ Download A4 Print Sheet</a>
+        </div>
+      </section>
+
+      <!-- TOOL 2: AADHAAR / BANK PDF PASSWORD REMOVER / UNLOCK -->
+      <section id="tool-unlock" class="tool-box">
+        <div><span class="tool-num-badge">DOC TOOL #2</span></div>
+        <h2>🔓 Aadhaar / Bank PDF Password Remover (Unlock)</h2>
+        <p class="tool-sub">e-Aadhaar ya bank statement PDF ka password hata kar bina password wali permanent PDF save karein (Hint: Aadhaar password = Name ke pehle 4 CAPITAL letters + Birth Year, e.g. <code>UTSA2007</code>).</p>
+
+        <label class="form-label" style="margin-bottom:0.6rem;">
+          Password-Protected PDF Chunein *
+          <input type="file" id="t9File" accept="application/pdf" class="form-input" />
+        </label>
+
+        <label class="form-label" style="margin-bottom:0.75rem;">
+          PDF Password Enter Karein *
+          <input type="text" id="t9Pass" class="form-input" placeholder="e.g., UTSA2007" />
+        </label>
+
+        <button type="button" id="t9Btn" class="visit-btn">Unlock &amp; Remove Password</button>
+        <div id="t9Out" class="preview-box" hidden>
+          <p id="t9Info" class="info-pill"></p>
+          <a id="t9Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Unlocked-Document.pdf">⬇️ Download Unlocked PDF</a>
+        </div>
+      </section>
+
+      <!-- TOOL 3: JPG TO PDF + PDF MERGE -->
+      <section id="tool-jpg2pdf" class="tool-box">
+        <div><span class="tool-num-badge">DOC TOOL #3</span></div>
+        <h2>📑 JPG to PDF + PDF Merge (Multiple Files Ek PDF Me)</h2>
+        <p class="tool-sub">Ek saath kai JPG/PNG photos ya multiple PDF files select karke ek single A4 PDF mein merge karein.</p>
+
+        <label class="form-label" style="margin-bottom:0.75rem;">
+          Multiple Images (JPG/PNG) ya PDF Files Chunein *
+          <input type="file" id="t3Files" accept="image/jpeg,image/png,application/pdf" multiple class="form-input" />
+        </label>
+
+        <button type="button" id="t3Btn" class="visit-btn">Convert &amp; Merge into 1 PDF</button>
+        <div id="t3Out" class="preview-box" hidden>
+          <p id="t3Info" class="info-pill"></p>
+          <a id="t3Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Merged-Document.pdf">⬇️ Download Merged PDF</a>
+        </div>
+      </section>
+
+      <!-- TOOL 4: PDF COMPRESS (MB KO KB ME KARNA) -->
+      <section id="tool-pdf-compress" class="tool-box">
+        <div><span class="tool-num-badge">DOC TOOL #4</span></div>
+        <h2>🗜️ PDF Compress (MB Ko KB Me Karna)</h2>
+        <p class="tool-sub">Badi scanned PDF file ko kam quality loss ke saath KB mein compress karein (portal upload limit ke liye).</p>
+
+        <label class="form-label" style="margin-bottom:0.65rem;">
+          PDF File Chunein *
+          <input type="file" id="t4File" accept="application/pdf" class="form-input" />
+        </label>
+
+        <label class="form-label" style="margin-bottom:0.75rem;">
+          Compression Level
+          <select id="t4Quality" class="form-input">
+            <option value="0.45" selected>Strong Compression (Smallest KB — Best for 100KB–300KB)</option>
+            <option value="0.65">Medium Compression (Balanced Clarity)</option>
+            <option value="0.80">Light Compression (High Clarity)</option>
+          </select>
+        </label>
+
+        <button type="button" id="t4Btn" class="visit-btn">Compress PDF Now</button>
+        <div id="t4Out" class="preview-box" hidden>
+          <p id="t4Info" class="info-pill"></p>
+          <a id="t4Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Compressed.pdf">⬇️ Download Compressed PDF</a>
+        </div>
+      </section>
+
+      <!-- TOOL 5: SARKARI EXAM AGE CALCULATOR -->
+      <section id="tool-age" class="tool-box">
+        <div><span class="tool-num-badge">DOC TOOL #5</span></div>
+        <h2>📅 Sarkari Exam Age Calculator</h2>
+        <p class="tool-sub">SSC, MPPSC, Railway, ya Board form bharne ke liye kisi bhi cut-off date par apni exact umar nikalein.</p>
+
+        <div class="modal-form">
+          <label class="form-label">
+            Date of Birth (Janm Tithi) *
+            <input type="date" id="dobInput" class="form-input" required />
+          </label>
+          <label class="form-label">
+            Age As On Date (Cut-off Date)
+            <input type="date" id="asOfDateInput" class="form-input" required />
+          </label>
+          <button type="button" id="calcAgeBtn" class="visit-btn">Calculate Exact Age</button>
+        </div>
+
+        <div id="ageResultBox" class="age-result-card" hidden>
+          <div style="font-size:0.76rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Exact Age</div>
+          <div id="ageMainText" class="age-big"></div>
+          <p id="ageExtraText" style="font-size:0.83rem;color:var(--text-muted);margin-top:0.3rem;"></p>
+        </div>
+      </section>
+
+      <!-- TOOL 6: FAKE VS REAL SARKARI LINK SAFETY CHECKER -->
+      <section id="tool-linkcheck" class="tool-box">
+        <div><span class="tool-num-badge">DOC TOOL #6</span></div>
+        <h2>🔍 Fake vs Real Sarkari Link Safety Checker</h2>
+        <p class="tool-sub">WhatsApp ya SMS par aaye kisi bhi link ko paste karke check karein ki woh asli <code>.gov.in</code> / <code>.nic.in</code> website hai ya fake link.</p>
+
+        <label class="form-label" style="margin-bottom:0.75rem;">
+          Website Link Paste Karein *
+          <input type="text" id="checkUrlInput" class="form-input" placeholder="e.g., https://myaadhaar.uidai.gov.in" />
+        </label>
+
+        <button type="button" id="checkUrlBtn" class="visit-btn">Verify Link Safety</button>
+        <div id="linkCheckResult" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>OneClickNagrik</strong> &mdash; Page 3: PDF &amp; Document Studio (6 Offline Tools)</p>
+        <p class="creator-credit">Crafted with 🇮🇳 for Digital India by <strong>Utsav Daheriya</strong></p>
+      </div>
+      <div class="footer-links">
+        <a href="photo-tools.html" class="footer-link-btn">&larr; 📸 Photo Studio (6 Tools)</a>
+        <a href="index.html" class="footer-link-btn">🏛️ Portals</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+      }
+
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle("dark", isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      }
+      applyTheme(localStorage.getItem("oneclicknagrik_theme") === "dark");
+      themeToggleBtn?.addEventListener("click", () => {
+        const isNowDark = !document.documentElement.classList.contains("dark");
+        applyTheme(isNowDark);
+        localStorage.setItem("oneclicknagrik_theme", isNowDark ? "dark" : "light");
+      });
+
+      function loadImageFromFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // 1. Aadhaar Front + Back on A4
+      document.getElementById("t7Btn").addEventListener("click", async () => {
+        const fFile = document.getElementById("t7Front").files[0];
+        const bFile = document.getElementById("t7Back").files[0];
+        if (!fFile || !bFile) return alert("Front aur Back dono side ki photo select karein!");
+
+        const [frontImg, backImg] = await Promise.all([loadImageFromFile(fFile), loadImageFromFile(bFile)]);
+        const canvas = document.createElement("canvas");
+        canvas.width = 2480; canvas.height = 3508;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 2480, 3508);
+
+        const cardW = 1011, cardH = 638, gap = 100;
+        const startX = Math.round((2480 - (cardW * 2 + gap)) / 2);
+        const startY = 260;
+
+        ctx.drawImage(frontImg, startX, startY, cardW, cardH);
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4;
+        ctx.strokeRect(startX, startY, cardW, cardH);
+
+        ctx.drawImage(backImg, startX + cardW + gap, startY, cardW, cardH);
+        ctx.strokeRect(startX + cardW + gap, startY, cardW, cardH);
+
+        const outUrl = canvas.toDataURL("image/jpeg", 0.94);
+        document.getElementById("t7Img").src = outUrl;
+        document.getElementById("t7Dl").href = outUrl;
+        document.getElementById("t7Out").hidden = false;
+      });
+
+      // 2. Aadhaar PDF Password Remover / Unlock
+      document.getElementById("t9Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t9File").files[0];
+        const password = document.getElementById("t9Pass").value.trim();
+        if (!file || !password) return alert("Locked PDF file aur Password dono enter karein!");
+        const btn = document.getElementById("t9Btn");
+        btn.disabled = true; btn.textContent = "Unlocking...";
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, password }).promise;
+          const { PDFDocument } = PDFLib;
+          const unlockedPdf = await PDFDocument.create();
+
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 2.0 });
+            const canvas = document.createElement("canvas");
+            canvas.width = viewport.width; canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+
+            const jpgBytes = await fetch(canvas.toDataURL("image/jpeg", 0.92)).then((r) => r.arrayBuffer());
+            const jpgImg = await unlockedPdf.embedJpg(jpgBytes);
+            const newPage = unlockedPdf.addPage([viewport.width, viewport.height]);
+            newPage.drawImage(jpgImg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+          }
+
+          const outBytes = await unlockedPdf.save();
+          const blobUrl = URL.createObjectURL(new Blob([outBytes], { type: "application/pdf" }));
+          document.getElementById("t9Dl").href = blobUrl;
+          document.getElementById("t9Info").textContent = "✅ Password successfully remove ho gaya! Ab bina password PDF download karein.";
+          document.getElementById("t9Out").hidden = false;
+        } catch (err) {
+          alert("Galat password ya PDF error: " + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "Unlock & Remove Password";
+        }
+      });
+
+      // 3. JPG to PDF + PDF Merge
+      document.getElementById("t3Btn").addEventListener("click", async () => {
+        const files = Array.from(document.getElementById("t3Files").files);
+        if (!files.length) return alert("Kam se kam 1 JPG/PNG ya PDF file chunein!");
+        const btn = document.getElementById("t3Btn");
+        btn.disabled = true; btn.textContent = "Merging...";
+        try {
+          const { PDFDocument } = PDFLib;
+          const mergedPdf = await PDFDocument.create();
+
+          for (const file of files) {
+            const bytes = await file.arrayBuffer();
+            if (file.type === "application/pdf") {
+              const srcPdf = await PDFDocument.load(bytes);
+              const pages = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
+              pages.forEach((p) => mergedPdf.addPage(p));
+            } else {
+              const img = await loadImageFromFile(file);
+              const c = document.createElement("canvas");
+              c.width = img.width; c.height = img.height;
+              const cx = c.getContext("2d");
+              cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, c.width, c.height);
+              cx.drawImage(img, 0, 0);
+              const jpgBytes = await fetch(c.toDataURL("image/jpeg", 0.88)).then((r) => r.arrayBuffer());
+              const embeddedImg = await mergedPdf.embedJpg(jpgBytes);
+              const page = mergedPdf.addPage([595.28, 841.89]);
+              const scale = Math.min((595.28 - 40) / img.width, (841.89 - 40) / img.height);
+              const dw = img.width * scale, dh = img.height * scale;
+              page.drawImage(embeddedImg, { x: (595.28 - dw) / 2, y: (841.89 - dh) / 2, width: dw, height: dh });
+            }
+          }
+
+          const pdfBytes = await mergedPdf.save();
+          const blobUrl = URL.createObjectURL(new Blob([pdfBytes], { type: "application/pdf" }));
+          document.getElementById("t3Dl").href = blobUrl;
+          document.getElementById("t3Info").textContent = `${files.length} files merge hokar (${(pdfBytes.length / 1024).toFixed(1)} KB) PDF ready hai!`;
+          document.getElementById("t3Out").hidden = false;
+        } catch (err) {
+          alert("Error: " + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "Convert & Merge into 1 PDF";
+        }
+      });
+
+      // 4. PDF Compress (MB to KB)
+      document.getElementById("t4Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t4File").files[0];
+        if (!file) return alert("Pehle PDF file chunein!");
+        const quality = parseFloat(document.getElementById("t4Quality").value) || 0.5;
+        const btn = document.getElementById("t4Btn");
+        btn.disabled = true; btn.textContent = "Compressing PDF...";
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const { PDFDocument } = PDFLib;
+          const outPdf = await PDFDocument.create();
+
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: quality < 0.5 ? 1.15 : 1.45 });
+            const canvas = document.createElement("canvas");
+            canvas.width = viewport.width; canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+
+            const jpgBytes = await fetch(canvas.toDataURL("image/jpeg", quality)).then((r) => r.arrayBuffer());
+            const jpgImg = await outPdf.embedJpg(jpgBytes);
+            const newPage = outPdf.addPage([viewport.width, viewport.height]);
+            newPage.drawImage(jpgImg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+          }
+
+          const compressedBytes = await outPdf.save();
+          const blobUrl = URL.createObjectURL(new Blob([compressedBytes], { type: "application/pdf" }));
+          document.getElementById("t4Dl").href = blobUrl;
+          document.getElementById("t4Info").textContent = `Original: ${(file.size / 1024).toFixed(1)} KB → Compressed: ${(compressedBytes.length / 1024).toFixed(1)} KB`;
+          document.getElementById("t4Out").hidden = false;
+        } catch (err) {
+          alert("Compress Error: " + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "Compress PDF Now";
+        }
+      });
+
+      // 5. Exam Age Calculator
+      const asOfDateInput = document.getElementById("asOfDateInput");
+      asOfDateInput.value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("calcAgeBtn").addEventListener("click", () => {
+        const dobVal = document.getElementById("dobInput").value;
+        const asOfVal = asOfDateInput.value;
+        if (!dobVal || !asOfVal) return alert("Date of Birth aur Cut-off Date dono chunein!");
+        const dob = new Date(dobVal);
+        const asOf = new Date(asOfVal);
+        if (dob > asOf) return alert("Date of Birth, Cut-off Date se pehle ki honi chahiye.");
+
+        let years = asOf.getFullYear() - dob.getFullYear();
+        let months = asOf.getMonth() - dob.getMonth();
+        let days = asOf.getDate() - dob.getDate();
+
+        if (days < 0) {
+          months--;
+          days += new Date(asOf.getFullYear(), asOf.getMonth(), 0).getDate();
+        }
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+
+        const totalDays = Math.floor((asOf - dob) / (1000 * 60 * 60 * 24));
+        document.getElementById("ageMainText").textContent = `${years} Years, ${months} Months, ${days} Days`;
+        document.getElementById("ageExtraText").textContent = `Total Days: ${totalDays.toLocaleString("en-IN")} days`;
+        document.getElementById("ageResultBox").hidden = false;
+      });
+
+      // 6. Fake vs Real Sarkari Link Safety Checker
+      document.getElementById("checkUrlBtn").addEventListener("click", () => {
+        let raw = document.getElementById("checkUrlInput").value.trim();
+        const resBox = document.getElementById("linkCheckResult");
+        if (!raw) return alert("Kripya koi website link paste karein!");
+        if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
+        try {
+          const parsed = new URL(raw);
+          const host = parsed.hostname.toLowerCase();
+          const isOfficialGov = host.endsWith(".gov.in") || host.endsWith(".nic.in") || host === "irctc.co.in" || host.endsWith(".irctc.co.in");
+          resBox.hidden = false;
+          if (isOfficialGov) {
+            resBox.className = "link-result-safe";
+            resBox.innerHTML = `<strong>✅ Verified Official Domain (${host})</strong><br/>Yeh ek aadhikarik Indian Government / PSU domain hai.`;
+          } else {
+            resBox.className = "link-result-warn";
+            resBox.innerHTML = `<strong>⚠️ Savdhan! Yeh .gov.in / .nic.in Domain Nahi Hai (${host})</strong><br/>Is par Aadhaar, OTP, ya Bank details dalne se pehle double-check karein.`;
+          }
+        } catch {
+          resBox.hidden = false;
+          resBox.className = "link-result-warn";
+          resBox.textContent = "Invalid URL format! Sahi link paste karein.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

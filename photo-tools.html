@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta name="description" content="CSC Photo Studio (6 Offline Tools) — 12 Passport Photo Sheet (4x6/A4), KB Resizer, White/Blue/Red Background, Passport Crop, Name+Date & 200 DPI A4 Border." />
+  <title>Page 2: Photo &amp; Print Studio (6 Tools) | OneClickNagrik</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .csc-jump-nav {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem;
+      padding: 0.85rem; background-color: var(--bg-card);
+      border: 1px solid var(--border-light); border-radius: var(--radius-md);
+    }
+    .jump-pill {
+      padding: 0.35rem 0.72rem; font-size: 0.78rem; font-weight: 700;
+      background-color: var(--date-bg); color: var(--text-main);
+      border: 1px solid var(--border-light); border-radius: var(--radius-pill); text-decoration: none;
+    }
+    .jump-pill:hover { background-color: var(--saffron); color: #ffffff; border-color: var(--saffron); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(335px, 1fr)); gap: 1.35rem; }
+    .tool-box {
+      background-color: var(--bg-card); border: 1px solid var(--border-light);
+      border-top: 4px solid var(--saffron); border-radius: var(--radius-md);
+      padding: 1.35rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      scroll-margin-top: 110px;
+    }
+    .tool-num-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
+      background-color: var(--navy-900); color: #ffffff;
+      padding: 0.14rem 0.5rem; border-radius: 6px; margin-bottom: 0.35rem;
+    }
+    html.dark .tool-num-badge { background-color: var(--saffron); }
+    .tool-box h2 { font-size: 1.12rem; margin-bottom: 0.3rem; }
+    .tool-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+    .preset-btn {
+      padding: 0.35rem 0.65rem; font-size: 0.76rem; font-weight: 700;
+      background-color: var(--badge-bg); color: var(--badge-text);
+      border: 1px solid transparent; border-radius: 6px; cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active { background-color: var(--saffron); color: #ffffff; }
+    .tool-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
+    .preview-box {
+      margin-top: 0.95rem; padding: 0.85rem; background-color: var(--bg-page);
+      border: 1px dashed var(--border-light); border-radius: 8px; text-align: center;
+    }
+    .preview-box img { max-width: 100%; max-height: 220px; border-radius: 6px; margin-bottom: 0.55rem; border: 1px solid var(--border-light); }
+    .info-pill { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--india-green); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-emblem">📸</span>
+          <h1 class="brand-name">Photo &amp; Print Studio</h1>
+          <span class="verified-pill">Page 2 • 6 Tools</span>
+        </div>
+        <p class="brand-tagline">12 Photo Sheet (4x6/A4), KB Resize, White/Blue/Red BG, Crop, Naam+Date &amp; 200 DPI Print</p>
+      </div>
+      <div class="admin-top-actions" style="display:flex;gap:0.5rem;">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+
+    <!-- 3-PAGE SWITCHER BAR -->
+    <nav class="category-nav" aria-label="Switch Studio Page">
+      <div class="container category-tabs">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;">🏛️ 1. Portals Home</a>
+        <a href="photo-tools.html" class="tab-btn active" style="text-decoration:none;">📸 2. Photo Studio (6)</a>
+        <a href="pdf-tools.html" class="tab-btn" style="text-decoration:none;">📄 3. PDF &amp; Doc Studio (6)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <nav class="csc-jump-nav" aria-label="Jump to Photo Tool">
+      <a href="#tool-sheet" class="jump-pill">1. 12 Photo Sheet (4x6/A4)</a>
+      <a href="#tool-kb" class="jump-pill">2. Photo KB Resize (20/50/100KB)</a>
+      <a href="#tool-bg" class="jump-pill">3. Background White/Blue/Red</a>
+      <a href="#tool-crop" class="jump-pill">4. Passport Crop (2x2 / 3.5x4.5)</a>
+      <a href="#tool-namedate" class="jump-pill">5. Photo Par Naam + Date</a>
+      <a href="#tool-dpi" class="jump-pill">6. 200 DPI + A4 Border</a>
+    </nav>
+
+    <div class="tools-grid">
+      <!-- TOOL 1: 1 PHOTO SE 12 PASSPORT PHOTO (4x6 & A4 SHEET) -->
+      <section id="tool-sheet" class="tool-box">
+        <div><span class="tool-num-badge">PHOTO TOOL #1</span></div>
+        <h2>🧾 1 Photo Se 12 Passport Photo (4x6 / A4 Sheet)</h2>
+        <p class="tool-sub">1 passport photo se <strong>4x6 (8 photos)</strong> ya <strong>A4 (1 se 12 photos)</strong> print-ready sheet cutting border ke saath banayein.</p>
+
+        <div class="preset-row" id="sheetPresets">
+          <button type="button" class="preset-btn active" data-paper="4x6" data-count="8">4x6 Paper (8 Photos)</button>
+          <button type="button" class="preset-btn" data-paper="a4" data-count="12">A4 Paper (12 Photos)</button>
+          <button type="button" class="preset-btn" data-paper="a4" data-count="6">A4 Paper (6 Photos)</button>
+        </div>
+
+        <label class="form-label" style="margin-bottom:0.65rem;">
+          Passport Photo Chunein *
+          <input type="file" id="t1File" accept="image/*" class="form-input" />
+        </label>
+
+        <div class="tool-row-2">
+          <label class="form-label">
+            Paper Size
+            <select id="t1Paper" class="form-input">
+              <option value="4x6" selected>4x6 Inch (Photo Paper)</option>
+              <option value="a4">A4 Full Page</option>
+            </select>
+          </label>
+          <label class="form-label">
+            Photo Count (1–12)
+            <input type="number" id="t1Count" class="form-input" value="8" min="1" max="12" />
+          </label>
+        </div>
+
+        <button type="button" id="t1Btn" class="visit-btn">Generate Print Sheet</button>
+        <div id="t1Out" class="preview-box" hidden>
+          <img id="t1Img" alt="Photo Sheet Preview" />
+          <p id="t1Info" class="info-pill"></p>
+          <a id="t1Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Passport-Sheet.jpg">⬇️ Download Print Sheet (JPG)</a>
+        </div>
+      </section>
+
+      <!-- TOOL 2: PHOTO KO KB ME RESIZE KARNA (20KB, 50KB, 100KB) -->
+      <section id="tool-kb" class="tool-box">
+        <div><span class="tool-num-badge">PHOTO TOOL #2</span></div>
+        <h2>🖼️ Photo Ko KB Me Resize Karna (20KB / 50KB / 100KB)</h2>
+        <p class="tool-sub">SSC, MP Online, Vyapam, PAN aur Passport forms ke liye exact target KB mein photo/signature compress karein.</p>
+
+        <div class="preset-row" id="kbPresets">
+          <button type="button" class="preset-btn" data-kb="19" data-w="280">Signature (20 KB)</button>
+          <button type="button" class="preset-btn active" data-kb="48" data-w="350">Photo (50 KB)</button>
+          <button type="button" class="preset-btn" data-kb="98" data-w="800">Document (100 KB)</button>
+        </div>
+
+        <label class="form-label" style="margin-bottom:0.65rem;">
+          Photo / Signature Chunein *
+          <input type="file" id="t2File" accept="image/*" class="form-input" />
+        </label>
+
+        <div class="tool-row-2">
+          <label class="form-label">
+            Target Size (KB)
+            <input type="number" id="t2Kb" class="form-input" value="48" min="5" max="2000" />
+          </label>
+          <label class="form-label">
+            Max Width (px)
+            <input type="number" id="t2Width" class="form-input" value="350" min="50" max="3000" />
+          </label>
+        </div>
+
+        <button type="button" id="t2Btn" class="visit-btn">Resize to Target KB</button>
+        <div id="t2Out" class="preview-box" hidden>
+          <img id="t2Img" alt="Resized Preview" />
+          <p id="t2Info" class="info-pill"></p>
+          <a id="t2Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Resized.jpg">⬇️ Download Resized JPG</a>
+        </div>
+      </section>
+
+      <!-- TOOL 3: BACKGROUND WHITE / BLUE / RED KARNA -->
+      <section id="tool-bg" class="tool-box">
+        <div><span class="tool-num-badge">PHOTO TOOL #3</span></div>
+        <h2>🎨 Background White / Blue / Red Karna</h2>
+        <p class="tool-sub">Plain ya light background wali passport photo ka background 1 click mein <strong>White, Blue, ya Red</strong> karein.</p>
+
+        <div class="preset-row" id="bgColorPresets">
+          <button type="button" class="preset-btn active" data-color="#ffffff">⚪ Pure White</button>
+          <button type="button" class="preset-btn" data-color="#1d4ed8">🔵 Passport Blue</button>
+          <button type="button" class="preset-btn" data-color="#dc2626">🔴 Red BG</button>
+        </div>
+
+        <label class="form-label" style="margin-bottom:0.65rem;">
+          Passport Photo Chunein *
+          <input type="file" id="t5File" accept="image/*" class="form-input" />
+        </label>
+
+        <label class="form-label" style="margin-bottom:0.75rem;">
+          Edge Sensitivity (15–90)
+          <input type="range" id="t5Tol" min="15" max="90" value="42" />
+        </label>
+
+        <button type="button" id="t5Btn" class="visit-btn">Change Background Color</button>
+        <div id="t5Out" class="preview-box" hidden>
+          <img id="t5Img" alt="Background Changed Preview" />
+          <a id="t5Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-New-Background.jpg">⬇️ Download Photo (JPG)</a>
+        </div>
+      </section>
+
+      <!-- TOOL 4: PASSPORT SIZE CROP (2x2 INCH, 3.5x4.5 CM) -->
+      <section id="tool-crop" class="tool-box">
+        <div><span class="tool-num-badge">PHOTO TOOL #4</span></div>
+        <h2>✂️ Passport Size Crop (2x2 Inch / 3.5x4.5 cm)</h2>
+        <p class="tool-sub">Indian Passport (<strong>3.5×4.5 cm</strong>) ya US/Visa/PAN (<strong>2×2 inch</strong>) ke exact standard size mein photo crop karein.</p>
+
+        <label class="form-label" style="margin-bottom:0.65rem;">
+          Photo Chunein *
+          <input type="file" id="t6File" accept="image/*" class="form-input" />
+        </label>
+
+        <div class="tool-row-2">
+          <label class="form-label">
+            Standard Size
+            <select id="t6Size" class="form-input">
+              <option value="35x45" selected>3.5 × 4.5 cm (Indian Govt / SSC)</option>
+              <option value="2x2">2 × 2 Inch (600×600 px Visa/PAN)</option>
+              <option value="sign">3.5 × 1.5 cm (Signature Box)</option>
+            </select>
+          </label>
+          <label class="form-label">
+            Vertical Face Offset
+            <select id="t6Focus" class="form-input">
+              <option value="top" selected>Top / Head Focus</option>
+              <option value="center">Center Crop</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="button" id="t6Btn" class="visit-btn">Crop Passport Size</button>
+        <div id="t6Out" class="preview-box" hidden>
+          <img id="t6Img" alt="Cropped Photo Preview" />
+          <p id="t6Info" class="info-pill"></p>
+          <a id="t6Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Cropped-Passport.jpg">⬇️ Download Cropped JPG</a>
+        </div>
+      </section>
+
+      <!-- TOOL 5: PHOTO PAR NAAM + DATE LIKHNA -->
+      <section id="tool-namedate" class="tool-box">
+        <div><span class="tool-num-badge">PHOTO TOOL #5</span></div>
+        <h2>✍️ Photo Par Naam + Date Likhna (DOB / DOP)</h2>
+        <p class="tool-sub">Sarkari bharti forms ke liye passport photo ke niche saaf white strip par <strong>Applicant Name</strong> aur <strong>Photo Date (DOP)</strong> likhein.</p>
+
+        <label class="form-label" style="margin-bottom:0.6rem;">
+          Passport Photo Chunein *
+          <input type="file" id="t8File" accept="image/*" class="form-input" />
+        </label>
+
+        <div class="tool-row-2">
+          <label class="form-label">
+            Applicant Name *
+            <input type="text" id="t8Name" class="form-input" placeholder="e.g., UTSAV DAHERIYA" />
+          </label>
+          <label class="form-label">
+            Date (DOP / DOB) *
+            <input type="text" id="t8Date" class="form-input" placeholder="e.g., DOP: 30-11-2026" />
+          </label>
+        </div>
+
+        <button type="button" id="t8Btn" class="visit-btn">Add Name &amp; Date on Photo</button>
+        <div id="t8Out" class="preview-box" hidden>
+          <img id="t8Img" alt="Photo with Name and Date" />
+          <a id="t8Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-Photo-Name-Date.jpg">⬇️ Download Photo (JPG)</a>
+        </div>
+      </section>
+
+      <!-- TOOL 6: PHOTO / DOCUMENT KO 200 DPI + A4 BORDER ME SET KARNA -->
+      <section id="tool-dpi" class="tool-box">
+        <div><span class="tool-num-badge">PHOTO TOOL #6</span></div>
+        <h2>🖨️ Photo / Document Ko 200 DPI + A4 Border Me Set Karna</h2>
+        <p class="tool-sub">Kisi bhi certificate, marksheet, ya photo ko crisp <strong>200 DPI (1654×2339 px)</strong> aur clean A4 print border mein fit karein.</p>
+
+        <label class="form-label" style="margin-bottom:0.65rem;">
+          Photo / Document Chunein *
+          <input type="file" id="t10File" accept="image/*" class="form-input" />
+        </label>
+
+        <label class="form-label" style="margin-bottom:0.75rem;">
+          Border Style
+          <select id="t10Border" class="form-input">
+            <option value="thin" selected>Clean Thin Print Border + White Margin</option>
+            <option value="margin">Only White Print Margin (No Line)</option>
+          </select>
+        </label>
+
+        <button type="button" id="t10Btn" class="visit-btn">Set 200 DPI + A4 Border</button>
+        <div id="t10Out" class="preview-box" hidden>
+          <img id="t10Img" alt="200 DPI A4 Preview" />
+          <p id="t10Info" class="info-pill"></p>
+          <a id="t10Dl" class="visit-btn" style="background-color:var(--india-green);" download="CSC-A4-200DPI-Print.jpg">⬇️ Download 200 DPI A4 JPG</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>OneClickNagrik</strong> &mdash; Page 2: Photo &amp; Print Studio (6 Offline Tools)</p>
+        <p class="creator-credit">Crafted with 🇮🇳 for Digital India by <strong>Utsav Daheriya</strong></p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link-btn">🏛️ Portals</a>
+        <a href="pdf-tools.html" class="footer-link-btn">📄 Next: PDF Studio (6 Tools) &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle("dark", isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      }
+      applyTheme(localStorage.getItem("oneclicknagrik_theme") === "dark");
+      themeToggleBtn?.addEventListener("click", () => {
+        const isNowDark = !document.documentElement.classList.contains("dark");
+        applyTheme(isNowDark);
+        localStorage.setItem("oneclicknagrik_theme", isNowDark ? "dark" : "light");
+      });
+
+      function loadImageFromFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // 1. 12 Passport Photo Sheet (4x6 & A4)
+      document.querySelectorAll("#sheetPresets .preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#sheetPresets .preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("t1Paper").value = btn.dataset.paper;
+          document.getElementById("t1Count").value = btn.dataset.count;
+        });
+      });
+
+      document.getElementById("t1Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t1File").files[0];
+        if (!file) return alert("Pehle passport photo select karein!");
+        const paper = document.getElementById("t1Paper").value;
+        let count = Math.min(12, Math.max(1, parseInt(document.getElementById("t1Count").value, 10) || 8));
+        document.getElementById("t1Count").value = count;
+
+        const img = await loadImageFromFile(file);
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        let W, H, cols, photoW, photoH, gapX, gapY, startY;
+        if (paper === "4x6") {
+          W = 1800; H = 1200; cols = 4;
+          photoW = 380; photoH = 480; gapX = 45; gapY = 75; startY = 80;
+        } else {
+          W = 2480; H = 3508; cols = 4;
+          photoW = 480; photoH = 600; gapX = 95; gapY = 95; startY = 140;
+        }
+
+        canvas.width = W; canvas.height = H;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+
+        const totalGridW = cols * photoW + (cols - 1) * gapX;
+        const startX = Math.round((W - totalGridW) / 2);
+
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = startX + c * (photoW + gapX);
+          const y = startY + r * (photoH + gapY);
+
+          const targetRatio = photoW / photoH;
+          const imgRatio = img.width / img.height;
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (imgRatio > targetRatio) { sw = img.height * targetRatio; sx = (img.width - sw) / 2; }
+          else { sh = img.width / targetRatio; sy = (img.height - sh) / 2; }
+
+          ctx.drawImage(img, sx, sy, sw, sh, x, y, photoW, photoH);
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(x, y, photoW, photoH);
+        }
+
+        const outUrl = canvas.toDataURL("image/jpeg", 0.94);
+        document.getElementById("t1Img").src = outUrl;
+        document.getElementById("t1Dl").href = outUrl;
+        document.getElementById("t1Info").textContent = `${paper.toUpperCase()} Sheet par ${count} photos ready hain!`;
+        document.getElementById("t1Out").hidden = false;
+      });
+
+      // 2. Photo KB Resizer
+      document.querySelectorAll("#kbPresets .preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#kbPresets .preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("t2Kb").value = btn.dataset.kb;
+          document.getElementById("t2Width").value = btn.dataset.w;
+        });
+      });
+
+      document.getElementById("t2Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t2File").files[0];
+        if (!file) return alert("Pehle photo/signature select karein!");
+        const targetBytes = (parseInt(document.getElementById("t2Kb").value, 10) || 48) * 1024;
+        const maxW = parseInt(document.getElementById("t2Width").value, 10) || 350;
+
+        const img = await loadImageFromFile(file);
+        const canvas = document.createElement("canvas");
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let q = 0.92;
+        let dataUrl = canvas.toDataURL("image/jpeg", q);
+        while (Math.round((dataUrl.length * 3) / 4) > targetBytes && q > 0.08) {
+          q -= 0.05;
+          dataUrl = canvas.toDataURL("image/jpeg", q);
+        }
+
+        const newKb = (Math.round((dataUrl.length * 3) / 4) / 1024).toFixed(1);
+        document.getElementById("t2Img").src = dataUrl;
+        document.getElementById("t2Dl").href = dataUrl;
+        document.getElementById("t2Info").textContent = `Original: ${(file.size / 1024).toFixed(1)} KB → New: ${newKb} KB (${w}×${h}px)`;
+        document.getElementById("t2Out").hidden = false;
+      });
+
+      // 3. Background White / Blue / Red
+      let selectedBgHex = "#ffffff";
+      document.querySelectorAll("#bgColorPresets .preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#bgColorPresets .preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedBgHex = btn.dataset.color;
+        });
+      });
+
+      document.getElementById("t5Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t5File").files[0];
+        if (!file) return alert("Pehle photo chunein!");
+        const tol = parseInt(document.getElementById("t5Tol").value, 10) || 42;
+        const img = await loadImageFromFile(file);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width; canvas.height = img.height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imgData.data;
+        const r0 = data[0], g0 = data[1], b0 = data[2];
+        const nr = parseInt(selectedBgHex.slice(1, 3), 16);
+        const ng = parseInt(selectedBgHex.slice(3, 5), 16);
+        const nb = parseInt(selectedBgHex.slice(5, 7), 16);
+
+        for (let i = 0; i < data.length; i += 4) {
+          const dist = Math.hypot(data[i] - r0, data[i + 1] - g0, data[i + 2] - b0);
+          if (dist < tol) {
+            data[i] = nr; data[i + 1] = ng; data[i + 2] = nb;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        const outUrl = canvas.toDataURL("image/jpeg", 0.92);
+        document.getElementById("t5Img").src = outUrl;
+        document.getElementById("t5Dl").href = outUrl;
+        document.getElementById("t5Out").hidden = false;
+      });
+
+      // 4. Passport Crop (2x2 / 3.5x4.5)
+      document.getElementById("t6Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t6File").files[0];
+        if (!file) return alert("Pehle photo chunein!");
+        const sizeType = document.getElementById("t6Size").value;
+        const focus = document.getElementById("t6Focus").value;
+        const img = await loadImageFromFile(file);
+
+        let tw = 413, th = 531, label = "3.5×4.5 cm (413×531 px)";
+        if (sizeType === "2x2") { tw = 600; th = 600; label = "2×2 Inch (600×600 px)"; }
+        if (sizeType === "sign") { tw = 413; th = 177; label = "3.5×1.5 cm Signature (413×177 px)"; }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = tw; canvas.height = th;
+        const ctx = canvas.getContext("2d");
+
+        const targetRatio = tw / th;
+        const imgRatio = img.width / img.height;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (imgRatio > targetRatio) {
+          sw = img.height * targetRatio;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / targetRatio;
+          sy = focus === "top" ? Math.min((img.height - sh) * 0.25, img.height - sh) : (img.height - sh) / 2;
+        }
+
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th);
+        const outUrl = canvas.toDataURL("image/jpeg", 0.94);
+        document.getElementById("t6Img").src = outUrl;
+        document.getElementById("t6Dl").href = outUrl;
+        document.getElementById("t6Info").textContent = `Cropped to ${label}`;
+        document.getElementById("t6Out").hidden = false;
+      });
+
+      // 5. Name + Date on Photo
+      document.getElementById("t8Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t8File").files[0];
+        const name = document.getElementById("t8Name").value.trim().toUpperCase();
+        const date = document.getElementById("t8Date").value.trim();
+        if (!file || !name || !date) return alert("Photo, Name aur Date teeno bharein!");
+
+        const img = await loadImageFromFile(file);
+        const w = 413, h = 531, stripH = 92;
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(img, 0, 0, w, h - stripH);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, h - stripH, w, stripH);
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, h - stripH); ctx.lineTo(w, h - stripH); ctx.stroke();
+
+        ctx.fillStyle = "#000000";
+        ctx.textAlign = "center";
+        ctx.font = "bold 24px Arial, sans-serif";
+        ctx.fillText(name, w / 2, h - 52, w - 20);
+        ctx.font = "bold 21px Arial, sans-serif";
+        ctx.fillText(date, w / 2, h - 20, w - 20);
+
+        const outUrl = canvas.toDataURL("image/jpeg", 0.94);
+        document.getElementById("t8Img").src = outUrl;
+        document.getElementById("t8Dl").href = outUrl;
+        document.getElementById("t8Out").hidden = false;
+      });
+
+      // 6. 200 DPI + A4 Border
+      document.getElementById("t10Btn").addEventListener("click", async () => {
+        const file = document.getElementById("t10File").files[0];
+        if (!file) return alert("Pehle photo ya document chunein!");
+        const borderStyle = document.getElementById("t10Border").value;
+        const img = await loadImageFromFile(file);
+
+        const W = 1654, H = 2339, margin = 90;
+        const canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+
+        const maxW = W - margin * 2;
+        const maxH = H - margin * 2;
+        const scale = Math.min(maxW / img.width, maxH / img.height);
+        const dw = Math.round(img.width * scale);
+        const dh = Math.round(img.height * scale);
+        const dx = Math.round((W - dw) / 2);
+        const dy = Math.round((H - dh) / 2);
+
+        ctx.drawImage(img, dx, dy, dw, dh);
+
+        if (borderStyle === "thin") {
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(dx - 8, dy - 8, dw + 16, dh + 16);
+        }
+
+        const outUrl = canvas.toDataURL("image/jpeg", 0.92);
+        document.getElementById("t10Img").src = outUrl;
+        document.getElementById("t10Dl").href = outUrl;
+        document.getElementById("t10Info").textContent = "200 DPI (1654×2339 px) A4 Print Ready!";
+        document.getElementById("t10Out").hidden = false;
+      });
+    });
+  </script>
+</body>
+</html>
